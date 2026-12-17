@@ -1,0 +1,1994 @@
+<!DOCTYPE html>
+<html lang="uk" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0f172a" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="WortProfi BW" />
+  <title>WortProfi BW — Тренажер німецької (8 клас)</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <!-- Tone.js для приємного звукового фідбеку без зовнішніх URL -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.min.js"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            accent: {
+              DEFAULT: 'var(--accent)',
+              hover: 'var(--accent-hover)',
+              soft: 'var(--accent-soft)',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --accent: #6366f1;
+      --accent-hover: #4f46e5;
+      --accent-soft: rgba(99, 102, 241, 0.14);
+    }
+    body.accent-emerald {
+      --accent: #10b981;
+      --accent-hover: #059669;
+      --accent-soft: rgba(16, 185, 129, 0.14);
+    }
+    body.accent-rose {
+      --accent: #f43f5e;
+      --accent-hover: #e11d48;
+      --accent-soft: rgba(244, 63, 94, 0.14);
+    }
+    body.accent-amber {
+      --accent: #f59e0b;
+      --accent-hover: #d97706;
+      --accent-soft: rgba(245, 158, 11, 0.14);
+    }
+    * {
+      -webkit-tap-highlight-color: transparent;
+    }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      overscroll-behavior-y: contain;
+    }
+    .glass-card {
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+    @keyframes pop {
+      0% { transform: scale(0.95); }
+      50% { transform: scale(1.03); }
+      100% { transform: scale(1); }
+    }
+    .animate-pop {
+      animation: pop 0.25s ease-out;
+    }
+    @keyframes shake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+    .animate-shake {
+      animation: shake 0.3s ease-in-out;
+    }
+    /* Hide scrollbar for clean mobile look */
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 min-h-screen transition-colors duration-200 selection:bg-indigo-500/30">
+
+  <!-- App Shell -->
+  <div id="app" class="max-w-lg mx-auto min-h-screen flex flex-col relative pb-24">
+
+    <!-- Top Header -->
+    <header class="sticky top-0 z-30 px-4 pt-4 pb-3 bg-slate-50/85 dark:bg-slate-950/85 glass-card border-b border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between">
+      <div class="flex items-center gap-2.5">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center text-white font-extrabold text-sm shadow-lg shadow-indigo-500/20">
+          WP
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight leading-none">WortProfi <span class="text-[var(--accent)]">BW</span></h1>
+          <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">8 клас · Гімназія</p>
+        </div>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <!-- Sound Toggle -->
+        <button id="soundToggleBtn" onclick="toggleSound()" title="Звукові ефекти"
+          class="w-9 h-9 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:opacity-80 active:scale-95 transition">
+          <span id="soundIcon">🔊</span>
+        </button>
+        <!-- Theme Toggle -->
+        <button id="themeToggleBtn" onclick="toggleTheme()" title="Перемкнути тему"
+          class="w-9 h-9 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:opacity-80 active:scale-95 transition">
+          <span id="themeIcon">☀️</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Dynamic Content -->
+    <main id="mainContent" class="flex-1 px-4 pt-4 space-y-4">
+      <!-- Views are rendered dynamically by JS -->
+    </main>
+
+    <!-- Toast / Inline Message Box (Never use alert/confirm) -->
+    <div id="toastContainer" class="fixed top-20 left-1/2 -translate-x-1/2 z-50 w-[90%] max-w-md pointer-events-none flex flex-col gap-2"></div>
+
+    <!-- Bottom Navigation Bar -->
+    <nav id="bottomNav" class="fixed bottom-0 left-0 right-0 z-40 bg-white/90 dark:bg-slate-900/90 glass-card border-t border-slate-200 dark:border-slate-800">
+      <div class="max-w-lg mx-auto grid grid-cols-4 h-16 px-2">
+        <button onclick="switchTab('train')" data-tab="train" class="nav-btn flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          <span>Тренування</span>
+        </button>
+        <button onclick="switchTab('arsenal')" data-tab="arsenal" class="nav-btn flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"/></svg>
+          <span>Арсенал</span>
+        </button>
+        <button onclick="switchTab('progress')" data-tab="progress" class="nav-btn flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+          <span>Прогрес</span>
+        </button>
+        <button onclick="switchTab('shop')" data-tab="shop" class="nav-btn flex flex-col items-center justify-center gap-1 text-xs font-medium transition">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v13m0-13V6a2 2 0 112 2h-2zm0 0V5.5A2.5 2.5 0 109.5 8H12zm-7 4h14M5 12a2 2 0 110-4h14a2 2 0 110 4M5 12v7a2 2 0 002 2h10a2 2 0 002-2v-7"/></svg>
+          <span>Нагороди</span>
+        </button>
+      </div>
+    </nav>
+  </div>
+
+  <!-- Full-Screen Training Session Modal -->
+  <div id="sessionModal" class="fixed inset-0 z-50 bg-slate-50 dark:bg-slate-950 hidden flex-col">
+    <!-- Session Top Bar -->
+    <div class="px-4 pt-4 pb-3 border-b border-slate-200 dark:border-slate-800 flex items-center gap-3 max-w-lg w-full mx-auto">
+      <button onclick="confirmCloseSession()" class="w-9 h-9 rounded-xl bg-slate-200/80 dark:bg-slate-800 flex items-center justify-center text-slate-600 dark:text-slate-300 active:scale-95 transition">
+        ✕
+      </button>
+      <div class="flex-1">
+        <div class="flex items-center justify-between text-[11px] font-semibold mb-1">
+          <span id="sessionStageLabel" class="text-[var(--accent)]">Розминка</span>
+          <span id="sessionTimer" class="text-slate-500 dark:text-slate-400 tabular-nums">15:00</span>
+        </div>
+        <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+          <div id="sessionProgressBar" class="h-full bg-gradient-to-r from-indigo-500 to-emerald-500 transition-all duration-300 rounded-full" style="width: 0%"></div>
+        </div>
+      </div>
+      <div class="text-xs font-bold text-slate-600 dark:text-slate-300 tabular-nums min-w-[36px] text-right" id="sessionCounter">1/12</div>
+    </div>
+
+    <!-- Exercise Body -->
+    <div id="sessionBody" class="flex-1 overflow-y-auto px-4 py-5 max-w-lg w-full mx-auto flex flex-col">
+      <!-- Dynamic Exercise Content -->
+    </div>
+
+    <!-- Feedback Drawer (Bottom of Session) -->
+    <div id="feedbackDrawer" class="hidden border-t max-w-lg w-full mx-auto px-4 py-4 animate-in">
+      <!-- Dynamic Feedback -->
+    </div>
+  </div>
+
+  <!-- Confirmation Dialog Modal (Instead of native confirm()) -->
+  <div id="confirmDialog" class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 max-w-sm w-full shadow-2xl animate-pop">
+      <h3 id="confirmTitle" class="text-base font-bold mb-1.5">Завершити тренування?</h3>
+      <p id="confirmMessage" class="text-sm text-slate-500 dark:text-slate-400 mb-5">Прогрес поточної сесії не збережеться.</p>
+      <div class="flex gap-2.5">
+        <button onclick="closeConfirmDialog()" class="flex-1 py-2.5 rounded-xl bg-slate-200 dark:bg-slate-800 text-sm font-semibold active:scale-95 transition">Скасувати</button>
+        <button id="confirmOkBtn" class="flex-1 py-2.5 rounded-xl bg-rose-500 text-white text-sm font-semibold active:scale-95 transition">Вийти</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    /*************************************************************************
+     * 1. ПОВНА БАЗА КОНТЕНТУ (8 клас гімназії BW — без скорочень)
+     *    - 6 правил Rechtschreibung × 30 унікальних слів = 180 слів
+     *    - Контроль ähnlich klingende Laute (низький пріоритет) = 20 слів
+     *    - Redewendungen (сталі вирази) = 50 унікальних виразів
+     *    - Синоніми «Wort-Killer» (15 базових × 4 синоніми) = 60 синонімів
+     *************************************************************************/
+
+    const EMPTY_TOKEN = '∅ Порожньо';
+
+    // 1.1 Groß- und Kleinschreibung (30 унікальних слів/виразів)
+    const GAP_GROSS_KLEIN = [
+      { id: 'gk1', topic: 'Groß- und Kleinschreibung', display: 'das [?]esen', full: 'das Lesen', ua: 'читання', answer: 'L', options: ['L', 'l', EMPTY_TOKEN], rule: 'Артикль das перетворює дієслово на іменник (Substantivierung) → велика L.' },
+      { id: 'gk2', topic: 'Groß- und Kleinschreibung', display: 'im [?]unkeln', full: 'im Dunkeln', ua: 'у темряві', answer: 'D', options: ['D', 'd', EMPTY_TOKEN], rule: 'Після im (= in dem) прикметник стає іменником → велика D.' },
+      { id: 'gk3', topic: 'Groß- und Kleinschreibung', display: 'etwas [?]chönes', full: 'etwas Schönes', ua: 'щось гарне', answer: 'S', options: ['S', 's', EMPTY_TOKEN], rule: 'Після etwas, nichts, viel, wenig прикметник пишеться з великої літери.' },
+      { id: 'gk4', topic: 'Groß- und Kleinschreibung', display: 'nichts [?]eues', full: 'nichts Neues', ua: 'нічого нового', answer: 'N', options: ['N', 'n', EMPTY_TOKEN], rule: 'Після nichts прикметник стає іменником → велика N.' },
+      { id: 'gk5', topic: 'Groß- und Kleinschreibung', display: 'beim [?]pielen', full: 'beim Spielen', ua: 'під час гри', answer: 'S', options: ['S', 's', EMPTY_TOKEN], rule: 'Прийменник beim (= bei dem) робить дієслово іменником → велика S.' },
+      { id: 'gk6', topic: 'Groß- und Kleinschreibung', display: 'zum [?]ssen', full: 'zum Essen', ua: 'до їжі / на обід', answer: 'E', options: ['E', 'e', EMPTY_TOKEN], rule: 'Після zum (= zu dem) пишемо дієслово з великої літери → zum Essen.' },
+      { id: 'gk7', topic: 'Groß- und Kleinschreibung', display: 'das [?]este', full: 'das Beste', ua: 'найкраще', answer: 'B', options: ['B', 'b', EMPTY_TOKEN], rule: 'З артиклем das найвищий ступінь стає іменником → das Beste.' },
+      { id: 'gk8', topic: 'Groß- und Kleinschreibung', display: 'viel [?]utes', full: 'viel Gutes', ua: 'багато доброго', answer: 'G', options: ['G', 'g', EMPTY_TOKEN], rule: 'Після viel прикметник пишеться з великої літери → viel Gutes.' },
+      { id: 'gk9', topic: 'Groß- und Kleinschreibung', display: 'wenig [?]nteressantes', full: 'wenig Interessantes', ua: 'мало цікавого', answer: 'I', options: ['I', 'i', EMPTY_TOKEN], rule: 'Після wenig прикметник субстантивується → велика I.' },
+      { id: 'gk10', topic: 'Groß- und Kleinschreibung', display: 'am [?]orgen', full: 'am Morgen', ua: 'вранці', answer: 'M', options: ['M', 'm', EMPTY_TOKEN], rule: 'Час доби після am є іменником → am Morgen.' },
+      { id: 'gk11', topic: 'Groß- und Kleinschreibung', display: 'heute [?]bend', full: 'heute Abend', ua: 'сьогодні ввечері', answer: 'A', options: ['A', 'a', EMPTY_TOKEN], rule: 'У поєднанні з heute/gestern/morgen назва часу доби пишеться з великої → Abend.' },
+      { id: 'gk12', topic: 'Groß- und Kleinschreibung', display: 'gestern [?]acht', full: 'gestern Nacht', ua: 'вчора вночі', answer: 'N', options: ['N', 'n', EMPTY_TOKEN], rule: 'Після gestern слово Nacht є іменником → велика N.' },
+      { id: 'gk13', topic: 'Groß- und Kleinschreibung', display: '[?]orgens', full: 'morgens', ua: 'щоранку', answer: 'm', options: ['M', 'm', EMPTY_TOKEN], rule: 'Слово із закінченням -s є прислівником (коли? щоранку) → мала m.' },
+      { id: 'gk14', topic: 'Groß- und Kleinschreibung', display: '[?]bends', full: 'abends', ua: 'щовечора', answer: 'a', options: ['A', 'a', EMPTY_TOKEN], rule: 'Прислівник часу із закінченням -s пишеться з малої літери → abends.' },
+      { id: 'gk15', topic: 'Groß- und Kleinschreibung', display: '[?]reitags', full: 'freitags', ua: 'щоп’ятниці', answer: 'f', options: ['F', 'f', EMPTY_TOKEN], rule: 'Назва дня тижня із -s (регулярно щоп’ятниці) є прислівником → мала f.' },
+      { id: 'gk16', topic: 'Groß- und Kleinschreibung', display: 'am [?]reitag', full: 'am Freitag', ua: 'у п’ятницю', answer: 'F', options: ['F', 'f', EMPTY_TOKEN], rule: 'Назва дня тижня з артиклем am є іменником → велика F.' },
+      { id: 'gk17', topic: 'Groß- und Kleinschreibung', display: 'im [?]reien', full: 'im Freien', ua: 'на свіжому повітрі', answer: 'F', options: ['F', 'f', EMPTY_TOKEN], rule: 'Прийменник im (= in dem) вимагає великої літери → im Freien.' },
+      { id: 'gk18', topic: 'Groß- und Kleinschreibung', display: 'ins [?]rüne', full: 'ins Grüne', ua: 'на природу', answer: 'G', options: ['G', 'g', EMPTY_TOKEN], rule: 'Після ins (= in das) колір стає іменником → ins Grüne.' },
+      { id: 'gk19', topic: 'Groß- und Kleinschreibung', display: 'das [?]chreiben', full: 'das Schreiben', ua: 'письмо / написання', answer: 'S', options: ['S', 's', EMPTY_TOKEN], rule: 'Артикль das робить дієслово іменником → das Schreiben.' },
+      { id: 'gk20', topic: 'Groß- und Kleinschreibung', display: 'ein [?]achen', full: 'ein Lachen', ua: 'сміх', answer: 'L', options: ['L', 'l', EMPTY_TOKEN], rule: 'Неозначений артикль ein перетворює дієслово на іменник → ein Lachen.' },
+      { id: 'gk21', topic: 'Groß- und Kleinschreibung', display: 'der [?]rste', full: 'der Erste', ua: 'перший (про людину)', answer: 'E', options: ['E', 'e', EMPTY_TOKEN], rule: 'Числівник з артиклем der позначає особу → велика E.' },
+      { id: 'gk22', topic: 'Groß- und Kleinschreibung', display: 'alles [?]iebe', full: 'alles Liebe', ua: 'всього найкращого', answer: 'L', options: ['L', 'l', EMPTY_TOKEN], rule: 'Після alles прикметник пишеться з великої літери → alles Liebe.' },
+      { id: 'gk23', topic: 'Groß- und Kleinschreibung', display: 'aufs [?]eue', full: 'aufs Neue', ua: 'знову / наново', answer: 'N', options: ['N', 'n', EMPTY_TOKEN], rule: 'Після aufs (= auf das) пишемо з великої → aufs Neue.' },
+      { id: 'gk24', topic: 'Groß- und Kleinschreibung', display: 'im [?]llgemeinen', full: 'im Allgemeinen', ua: 'загалом', answer: 'A', options: ['A', 'a', EMPTY_TOKEN], rule: 'Сталий вираз із im: завжди з великої → im Allgemeinen.' },
+      { id: 'gk25', topic: 'Groß- und Kleinschreibung', display: 'auf [?]eutsch', full: 'auf Deutsch', ua: 'німецькою мовою', answer: 'D', options: ['D', 'd', EMPTY_TOKEN], rule: 'Назва мови після auf пишеться з великої → auf Deutsch.' },
+      { id: 'gk26', topic: 'Groß- und Kleinschreibung', display: '[?]utsch sprechen', full: 'Deutsch sprechen', ua: 'говорити німецькою', answer: 'De', options: ['De', 'de', EMPTY_TOKEN], rule: 'Назва мови як іменник пишеться з великої → Deutsch.' },
+      { id: 'gk27', topic: 'Groß- und Kleinschreibung', display: '[?]estern', full: 'gestern', ua: 'вчора', answer: 'g', options: ['G', 'g', EMPTY_TOKEN], rule: 'Це прислівник часу, не іменник → мала g.' },
+      { id: 'gk28', topic: 'Groß- und Kleinschreibung', display: '[?]äglich', full: 'täglich', ua: 'щодня', answer: 't', options: ['T', 't', EMPTY_TOKEN], rule: 'Прикметник/прислівник часу пишеться з малої → täglich.' },
+      { id: 'gk29', topic: 'Groß- und Kleinschreibung', display: 'in [?]rzter Zeit', full: 'in letzter Zeit', ua: 'останнім часом', answer: 'le', options: ['Le', 'le', EMPTY_TOKEN], rule: 'У виразі in letzter Zeit прикметник letzter пишеться з малої літери.' },
+      { id: 'gk30', topic: 'Groß- und Kleinschreibung', display: 'mit [?]echt', full: 'mit Recht', ua: 'справедливо / по праву', answer: 'R', options: ['R', 'r', EMPTY_TOKEN], rule: 'Іменник Recht після прийменника mit пишеться з великої → mit Recht.' }
+    ];
+
+    // 1.2 Dehnung (30 унікальних слів: Dehnungs-h, ie/i, doppelte Vokale + пастки ∅)
+    const GAP_DEHNUNG = [
+      { id: 'dh1', topic: 'Dehnung', display: 'fü[?]len', full: 'fühlen', ua: 'відчувати', answer: 'h', options: ['h', 'e', EMPTY_TOKEN], rule: 'Після довгого ü у слові fühlen пишеться німе h (Dehnungs-h).' },
+      { id: 'dh2', topic: 'Dehnung', display: 'hö[?]ren', full: 'hören', ua: 'чути', answer: EMPTY_TOKEN, options: ['h', 'r', EMPTY_TOKEN], rule: 'Пастка! У слові hören НЕМАЄ Dehnungs-h.' },
+      { id: 'dh3', topic: 'Dehnung', display: 'fa[?]ren', full: 'fahren', ua: 'їхати', answer: 'h', options: ['h', 'a', EMPTY_TOKEN], rule: 'Перед r після довгого a пишеться німе h → fahren.' },
+      { id: 'dh4', topic: 'Dehnung', display: 'wa[?]ren', full: 'waren', ua: 'були (Präteritum)', answer: EMPTY_TOKEN, options: ['h', 'a', EMPTY_TOKEN], rule: 'Пастка! Форма waren (були) пишеться без h (на відміну від wahren — оберігати).' },
+      { id: 'dh5', topic: 'Dehnung', display: 'der Le[?]rer', full: 'der Lehrer', ua: 'вчитель', answer: 'h', options: ['h', 'e', EMPTY_TOKEN], rule: 'У слові Lehrer довгий e перед r позначається через h.' },
+      { id: 'dh6', topic: 'Dehnung', display: 'die Le[?]re', full: 'die Leere', ua: 'порожнеча', answer: 'e', options: ['e', 'h', EMPTY_TOKEN], rule: 'Leere (порожнеча) має подвійне ee (не плутати з die Lehre — навчання).' },
+      { id: 'dh7', topic: 'Dehnung', display: 'das B[?]ot', full: 'das Boot', ua: 'човен', answer: 'o', options: ['o', 'h', EMPTY_TOKEN], rule: 'У слові Boot довгий звук позначається подвійною голосною oo.' },
+      { id: 'dh8', topic: 'Dehnung', display: 'das M[?]r', full: 'das Meer', ua: 'море', answer: 'ee', options: ['ee', 'eh', 'e'], rule: 'Meer (море) пишеться через подвійне ee (mehr — більше).' },
+      { id: 'dh9', topic: 'Dehnung', display: 'der S[?]e', full: 'der See', ua: 'озеро', answer: 'e', options: ['e', 'h', EMPTY_TOKEN], rule: 'Подвійна голосна ee у слові der See (озеро).' },
+      { id: 'dh10', topic: 'Dehnung', display: 'der S[?]l', full: 'der Saal', ua: 'зал', answer: 'aa', options: ['aa', 'ah', 'a'], rule: 'У слові der Saal пишеться подвійне aa.' },
+      { id: 'dh11', topic: 'Dehnung', display: 'das H[?]r', full: 'das Haar', ua: 'волосся', answer: 'aa', options: ['aa', 'ah', 'a'], rule: 'Слово Haar має подвійне aa.' },
+      { id: 'dh12', topic: 'Dehnung', display: 'das P[?]r', full: 'das Paar', ua: 'пара', answer: 'aa', options: ['aa', 'ah', 'a'], rule: 'Ein Paar (пара, двоє) пишеться з великої та aa (ein paar — кілька).' },
+      { id: 'dh13', topic: 'Dehnung', display: 'der [?]l', full: 'der Aal', ua: 'вугор', answer: 'Aa', options: ['Aa', 'Ah', 'A'], rule: 'Назва риби der Aal пишеться з подвійним Aa.' },
+      { id: 'dh14', topic: 'Dehnung', display: 'wo[?]nen', full: 'wohnen', ua: 'жити / мешкати', answer: 'h', options: ['h', 'o', EMPTY_TOKEN], rule: 'Перед n після довгого o пишеться Dehnungs-h → wohnen.' },
+      { id: 'dh15', topic: 'Dehnung', display: 'lo[?]nen', full: 'lohnen', ua: 'бути вартим', answer: 'h', options: ['h', 'o', EMPTY_TOKEN], rule: 'Dehnungs-h перед n → es lohnt sich.' },
+      { id: 'dh16', topic: 'Dehnung', display: 'ko[?]len', full: 'Kohlen', ua: 'вугілля', answer: 'h', options: ['h', 'o', EMPTY_TOKEN], rule: 'Довгий o перед l → die Kohlen із h.' },
+      { id: 'dh17', topic: 'Dehnung', display: 'der St[?]hl', full: 'der Stuhl', ua: 'стілець', answer: 'u', options: ['uh', 'u', 'uu'], rule: 'Якщо обрати просто u — помилка! Правильно: der Stuhl (Dehnungs-h).' },
+      { id: 'dh18', topic: 'Dehnung', display: 'die Sc[?]le', full: 'die Schule', ua: 'школа', answer: 'hu', options: ['hu', 'huh', 'huu'], rule: 'Пастка! У слові Schule НЕМАЄ Dehnungs-h (на відміну від Stuhl).' },
+      { id: 'dh19', topic: 'Dehnung', display: 'die Blu[?]me', full: 'die Blume', ua: 'квітка', answer: EMPTY_TOKEN, options: ['h', 'u', EMPTY_TOKEN], rule: 'Пастка! Слово Blume пишеться без жодного подовження.' },
+      { id: 'dh20', topic: 'Dehnung', display: 'der Na[?]me', full: 'der Name', ua: 'ім’я', answer: EMPTY_TOKEN, options: ['h', 'a', EMPTY_TOKEN], rule: 'Пастка! Після довгого a у слові Name НЕ пишеться h.' },
+      { id: 'dh21', topic: 'Dehnung', display: 'ne[?]men', full: 'nehmen', ua: 'брати', answer: 'h', options: ['h', 'e', EMPTY_TOKEN], rule: 'У слові nehmen перед m пишеться Dehnungs-h.' },
+      { id: 'dh22', topic: 'Dehnung', display: 'za[?]len', full: 'zahlen', ua: 'платити', answer: 'h', options: ['h', 'a', EMPTY_TOKEN], rule: 'Перед l після довгого a → zahlen із h.' },
+      { id: 'dh23', topic: 'Dehnung', display: 'die Wa[?]l', full: 'die Wahl', ua: 'вибір', answer: 'h', options: ['h', 'a', EMPTY_TOKEN], rule: 'Dehnungs-h перед l → die Wahl.' },
+      { id: 'dh24', topic: 'Dehnung', display: 'sp[?]len', full: 'spielen', ua: 'грати', answer: 'ie', options: ['ie', 'ih', 'i'], rule: 'Довгий звук [i:] зазвичай передається через ie → spielen.' },
+      { id: 'dh25', topic: 'Dehnung', display: 'l[?]gen', full: 'liegen', ua: 'лежати', answer: 'ie', options: ['ie', 'i', 'ih'], rule: 'Довгий [i:] → liegen (лежати).' },
+      { id: 'dh26', topic: 'Dehnung', display: 'der T[?]ger', full: 'der Tiger', ua: 'тигр', answer: 'i', options: ['i', 'ie', 'ih'], rule: 'Пастка-виняток! У слові Tiger лише просте i (не ie).' },
+      { id: 'dh27', topic: 'Dehnung', display: 'der B[?]ber', full: 'der Biber', ua: 'бобер', answer: 'i', options: ['i', 'ie', 'ih'], rule: 'Пастка-виняток! Biber пишеться з простим i.' },
+      { id: 'dh28', topic: 'Dehnung', display: 'm[?]r', full: 'mir', ua: 'мені', answer: 'i', options: ['i', 'ie', 'ih'], rule: 'Займенники mir, dir, wir пишуться з простим i.' },
+      { id: 'dh29', topic: 'Dehnung', display: '[?]r', full: 'ihr', ua: 'ви / їй', answer: 'ih', options: ['ih', 'ie', 'i'], rule: 'Виняток: займенники ihm, ihn, ihr мають ih.' },
+      { id: 'dh30', topic: 'Dehnung', display: 'der Z[?]h', full: 'der Zeh', ua: 'палець ноги', answer: 'e', options: ['e', 'ee', EMPTY_TOKEN], rule: 'У слові der Zeh довгий звук позначається через eh.' }
+    ];
+
+    // 1.3 Schärfung (30 унікальних слів: Doppelkonsonanten, ck/tz + пастки ∅)
+    const GAP_SCHAERFUNG = [
+      { id: 'sc1', topic: 'Schärfung', display: 'plö[?]lich', full: 'plötzlich', ua: 'раптом', answer: 'tz', options: ['tz', 'z', 't'], rule: 'Після короткого голосного ö пишеться tz → plötzlich.' },
+      { id: 'sc2', topic: 'Schärfung', display: 'die Kla[?]se', full: 'die Klasse', ua: 'клас', answer: 's', options: ['s', 'ß', EMPTY_TOKEN], rule: 'Після короткого a приголосний подвоюється → Klasse.' },
+      { id: 'sc3', topic: 'Schärfung', display: 'ko[?]en', full: 'kommen', ua: 'приходити', answer: 'mm', options: ['mm', 'm', 'mh'], rule: 'Після короткого o пишеться подвійне mm → kommen.' },
+      { id: 'sc4', topic: 'Schärfung', display: 'schwi[?]en', full: 'schwimmen', ua: 'плавати', answer: 'mm', options: ['mm', 'm', 'mh'], rule: 'Короткий i → подвійне mm: schwimmen.' },
+      { id: 'sc5', topic: 'Schärfung', display: 're[?]en', full: 'rennen', ua: 'бігти щодуху', answer: 'nn', options: ['nn', 'n', 'nh'], rule: 'Короткий e вимагає подвійного nn → rennen.' },
+      { id: 'sc6', topic: 'Schärfung', display: 'die So[?]e', full: 'die Sonne', ua: 'сонце', answer: 'nn', options: ['nn', 'n', 'nh'], rule: 'Короткий o → подвійне nn: Sonne.' },
+      { id: 'sc7', topic: 'Schärfung', display: 'der A[?]el', full: 'der Apfel', ua: 'яблуко', answer: 'pf', options: ['pf', 'ppf', 'f'], rule: 'Звук [pf] ніколи не подвоюється (немає ppf).' },
+      { id: 'sc8', topic: 'Schärfung', display: 'die Ka[?]e', full: 'die Katze', ua: 'кішка', answer: 'tz', options: ['tz', 'z', 'ttz'], rule: 'Після короткого голосного a пишеться tz → Katze.' },
+      { id: 'sc9', topic: 'Schärfung', display: 'der Sa[?]', full: 'der Satz', ua: 'речення', answer: 'tz', options: ['tz', 'z', 'ts'], rule: 'Після короткого a наприкінці слова → tz: Satz.' },
+      { id: 'sc10', topic: 'Schärfung', display: 'der Bli[?]', full: 'der Blitz', ua: 'блискавка', answer: 'tz', options: ['tz', 'z', 't'], rule: 'Після короткого i пишеться tz → Blitz.' },
+      { id: 'sc11', topic: 'Schärfung', display: 'hi[?]en', full: 'hitzen', ua: 'нагрівати', answer: 'tz', options: ['tz', 'z', 'ttz'], rule: 'Короткий голосний i → tz.' },
+      { id: 'sc12', topic: 'Schärfung', display: 'die Brü[?]e', full: 'die Brücke', ua: 'міст', answer: 'ck', options: ['ck', 'k', 'kk'], rule: 'Після короткого ü пишеться ck (а не kk) → Brücke.' },
+      { id: 'sc13', topic: 'Schärfung', display: 'das Glü[?]', full: 'das Glück', ua: 'щастя', answer: 'ck', options: ['ck', 'k', 'kk'], rule: 'Короткий ü вимагає ck → Glück.' },
+      { id: 'sc14', topic: 'Schärfung', display: 'der Rü[?]en', full: 'der Rücken', ua: 'спина', answer: 'ck', options: ['ck', 'k', 'kk'], rule: 'Після короткого ü пишемо ck → Rücken.' },
+      { id: 'sc15', topic: 'Schärfung', display: 'dru[?]en', full: 'drucken', ua: 'друкувати', answer: 'ck', options: ['ck', 'k', 'kk'], rule: 'Короткий u → ck: drucken.' },
+      { id: 'sc16', topic: 'Schärfung', display: 'der Ha[?]en', full: 'der Haken', ua: 'гачок', answer: 'k', options: ['k', 'ck', 'kk'], rule: 'Пастка! Після довгого a у слові Haken пишеться просте k (а не ck!).' },
+      { id: 'sc17', topic: 'Schärfung', display: 'das Pa[?]et', full: 'das Paket', ua: 'посилка', answer: 'k', options: ['k', 'ck', 'kk'], rule: 'Пастка-виняток! Paket пишеться з одним k (не ck!).' },
+      { id: 'sc18', topic: 'Schärfung', display: 'der Ko[?]er', full: 'der Koffer', ua: 'валіза', answer: 'ff', options: ['ff', 'f', 'fh'], rule: 'Короткий o вимагає подвійного ff → Koffer.' },
+      { id: 'sc19', topic: 'Schärfung', display: 'tre[?]en', full: 'treffen', ua: 'зустрічати', answer: 'ff', options: ['ff', 'f', 'pf'], rule: 'Короткий e → подвійне ff: treffen.' },
+      { id: 'sc20', topic: 'Schärfung', display: 'ho[?]en', full: 'hoffen', ua: 'сподіватися', answer: 'ff', options: ['ff', 'f', 'v'], rule: 'Короткий o → подвійне ff: hoffen.' },
+      { id: 'sc21', topic: 'Schärfung', display: 'o[?]fen', full: 'offen', ua: 'відчинений', answer: 'f', options: ['f', 'h', EMPTY_TOKEN], rule: 'Після короткого o пишеться ff → offen.' },
+      { id: 'sc22', topic: 'Schärfung', display: 'die Bu[?]er', full: 'die Butter', ua: 'масло', answer: 'tt', options: ['tt', 't', 'th'], rule: 'Короткий u → подвійне tt: Butter.' },
+      { id: 'sc23', topic: 'Schärfung', display: 'die Mi[?]e', full: 'die Mitte', ua: 'середина', answer: 'tt', options: ['tt', 't', 'td'], rule: 'Короткий i → подвійне tt: Mitte.' },
+      { id: 'sc24', topic: 'Schärfung', display: 'der Ra[?]e', full: 'die Ratte', ua: 'щур', answer: 'tt', options: ['tt', 't', 'd'], rule: 'Короткий a → подвійне tt: Ratte.' },
+      { id: 'sc25', topic: 'Schärfung', display: 'der Ste[?]er', full: 'der Stecker', ua: 'штекер', answer: 'ck', options: ['ck', 'k', 'kk'], rule: 'Короткий e → ck: Stecker.' },
+      { id: 'sc26', topic: 'Schärfung', display: 'schme[?]en', full: 'schmecken', ua: 'смакувати', answer: 'ck', options: ['ck', 'k', 'kk'], rule: 'Короткий e → ck: schmecken.' },
+      { id: 'sc27', topic: 'Schärfung', display: 'der Wa[?]er', full: 'der Wecker', ua: 'будильник', answer: 'ck', options: ['ck', 'k', 'kk'], rule: 'Короткий e → ck: Wecker.' },
+      { id: 'sc28', topic: 'Schärfung', display: 'fa[?]en', full: 'fallen', ua: 'падати', answer: 'll', options: ['ll', 'l', 'lh'], rule: 'Короткий a → подвійне ll: fallen.' },
+      { id: 'sc29', topic: 'Schärfung', display: 'das Ba[?]et', full: 'das Ballett', ua: 'балет', answer: 'll', options: ['ll', 'l', 'lh'], rule: 'Слово Ballett має подвійне ll (та подвійне tt наприкінці).' },
+      { id: 'sc30', topic: 'Schärfung', display: 'der Hi[?]el', full: 'der Himmel', ua: 'небо', answer: 'mm', options: ['mm', 'm', 'mh'], rule: 'Короткий i → подвійне mm: Himmel.' }
+    ];
+
+    // 1.4 s-Laute (30 унікальних прикладів: das/dass, s/ss/ß)
+    const GAP_SLAUTE = [
+      { id: 'sl1', topic: 's-Laute', display: 'die Stra[?]e', full: 'die Straße', ua: 'вулиця', answer: 'ß', options: ['ß', 'ss', 's'], rule: 'Після довгого голосного a пишеться ß → Straße.' },
+      { id: 'sl2', topic: 's-Laute', display: 'das Ma[?]', full: 'das Maß', ua: 'міра / розмір', answer: 'ß', options: ['ß', 'ss', 's'], rule: 'Довгий голосний a → ß (на відміну від die Masse — маса).' },
+      { id: 'sl3', topic: 's-Laute', display: 'verge[?]sen', full: 'vergessen', ua: 'забувати', answer: 's', options: ['s', 'ß', EMPTY_TOKEN], rule: 'Короткий e вимагає подвійного ss → vergessen.' },
+      { id: 'sl4', topic: 's-Laute', display: 'der Flu[?]', full: 'der Fluss', ua: 'річка', answer: 'ss', options: ['ss', 'ß', 's'], rule: 'Після короткого u пишеться ss → Fluss.' },
+      { id: 'sl5', topic: 's-Laute', display: 'grü[?]en', full: 'grüßen', ua: 'вітати', answer: 'ß', options: ['ß', 'ss', 's'], rule: 'Після довгого ü пишеться ß → grüßen.' },
+      { id: 'sl6', topic: 's-Laute', display: 'der Fu[?]', full: 'der Fuß', ua: 'ступня / нога', answer: 'ß', options: ['ß', 'ss', 's'], rule: 'Довгий u вимагає ß → Fuß.' },
+      { id: 'sl7', topic: 's-Laute', display: 'gro[?]', full: 'groß', ua: 'великий', answer: 'ß', options: ['ß', 'ss', 's'], rule: 'Довгий o вимагає ß → groß.' },
+      { id: 'sl8', topic: 's-Laute', display: 'hei[?]', full: 'heiß', ua: 'гарячий', answer: 'ß', options: ['ß', 'ss', 's'], rule: 'Після дифтонга ei завжди пишеться ß → heiß.' },
+      { id: 'sl9', topic: 's-Laute', display: 'wei[?]', full: 'weiß', ua: 'білий / знаю', answer: 'ß', options: ['ß', 'ss', 's'], rule: 'Після дифтонга ei пишемо ß → weiß.' },
+      { id: 'sl10', topic: 's-Laute', display: 'drau[?]en', full: 'draußen', ua: 'надворі', answer: 'ß', options: ['ß', 'ss', 's'], rule: 'Після дифтонга au завжди пишеться ß → draußen.' },
+      { id: 'sl11', topic: 's-Laute', display: 'die Nu[?]', full: 'die Nuss', ua: 'горіх', answer: 'ss', options: ['ss', 'ß', 's'], rule: 'Короткий u → ss: Nuss.' },
+      { id: 'sl12', topic: 's-Laute', display: 'na[?]', full: 'nass', ua: 'мокрий', answer: 'ss', options: ['ss', 'ß', 's'], rule: 'Короткий a → ss: nass.' },
+      { id: 'sl13', topic: 's-Laute', display: 'der Ku[?]', full: 'der Kuss', ua: 'поцілунок', answer: 'ss', options: ['ss', 'ß', 's'], rule: 'Короткий u → ss: Kuss.' },
+      { id: 'sl14', topic: 's-Laute', display: 'e[?]en', full: 'essen', ua: 'їсти', answer: 'ss', options: ['ss', 'ß', 's'], rule: 'Короткий e → ss: essen.' },
+      { id: 'sl15', topic: 's-Laute', display: 'la[?]en', full: 'lassen', ua: 'дозволяти / залишати', answer: 'ss', options: ['ss', 'ß', 's'], rule: 'Короткий a → ss: lassen.' },
+      { id: 'sl16', topic: 's-Laute', display: 'pa[?]en', full: 'passen', ua: 'пасувати', answer: 'ss', options: ['ss', 'ß', 's'], rule: 'Короткий a → ss: passen.' },
+      { id: 'sl17', topic: 's-Laute', display: 'mü[?]en', full: 'müssen', ua: 'мусити', answer: 'ss', options: ['ss', 'ß', 's'], rule: 'Короткий ü → ss: müssen.' },
+      { id: 'sl18', topic: 's-Laute', display: 'wi[?]en', full: 'wissen', ua: 'знати', answer: 'ss', options: ['ss', 'ß', 's'], rule: 'Короткий i → ss: wissen.' },
+      { id: 'sl19', topic: 's-Laute', display: 'das Schlo[?]', full: 'das Schloss', ua: 'замок', answer: 'ss', options: ['ss', 'ß', 's'], rule: 'Короткий o → ss: Schloss.' },
+      { id: 'sl20', topic: 's-Laute', display: 'sü[?]', full: 'süß', ua: 'солодкий', answer: 'ß', options: ['ß', 'ss', 's'], rule: 'Довгий ü → ß: süß.' },
+      { id: 'sl21', topic: 's-Laute', display: 'gie[?]en', full: 'gießen', ua: 'поливати / наливати', answer: 'ß', options: ['ß', 'ss', 's'], rule: 'Довгий звук ie → ß: gießen.' },
+      { id: 'sl22', topic: 's-Laute', display: 'schlie[?]en', full: 'schließen', ua: 'зачиняти', answer: 'ß', options: ['ß', 'ss', 's'], rule: 'Довгий ie → ß: schließen.' },
+      { id: 'sl23', topic: 's-Laute', display: 'sto[?]en', full: 'stoßen', ua: 'штовхати', answer: 'ß', options: ['ß', 'ss', 's'], rule: 'Довгий o → ß: stoßen.' },
+      { id: 'sl24', topic: 's-Laute', display: 'au[?]erdem', full: 'außerdem', ua: 'крім того', answer: 'ß', options: ['ß', 'ss', 's'], rule: 'Після дифтонга au пишемо ß → außerdem.' },
+      { id: 'sl25', topic: 's-Laute', display: 'das Ge[?]etz', full: 'das Gesetz', ua: 'закон', answer: 's', options: ['s', 'ss', 'ß'], rule: 'Дзвінкий звук [z] між голосними → просте s: Gesetz.' },
+      { id: 'sl26', topic: 's-Laute', display: 'die Rei[?]e', full: 'die Reise', ua: 'подорож', answer: 's', options: ['s', 'ß', 'ss'], rule: 'Дзвінкий звук [z] → просте s: Reise.' },
+      { id: 'sl27', topic: 's-Laute', display: 'der Kä[?]e', full: 'der Käse', ua: 'сир', answer: 's', options: ['s', 'ss', 'ß'], rule: 'Дзвінкий [z] → просте s: Käse.' },
+      { id: 'sl28', topic: 's-Laute', display: 'Ich weiß, da[?]...', full: 'Ich weiß, dass...', ua: 'Я знаю, що...', answer: 'ss', options: ['ss', 's', 'ß'], rule: 'Сполучник "що" (не можна замінити на dieses/welches) → dass.' },
+      { id: 'sl29', topic: 's-Laute', display: 'Das Buch, da[?] ich lese', full: 'Das Buch, das ich lese', ua: 'Книга, яку я читаю', answer: 's', options: ['s', 'ss', 'ß'], rule: 'Відносний займенник (можна замінити на welches) → das.' },
+      { id: 'sl30', topic: 's-Laute', display: 'Es ist wichtig, da[?]...', full: 'Es ist wichtig, dass...', ua: 'Важливо, що...', answer: 'ss', options: ['ss', 's', 'ß'], rule: 'Сполучник "що" → завжди dass із двома s.' }
+    ];
+
+    // 1.5 Fremdwörter (30 унікальних слів 7–8 класу)
+    const GAP_FREMDWOERTER = [
+      { id: 'fw1', topic: 'Fremdwörter', display: 'die Maschi[?]ne', full: 'die Maschine', ua: 'машина / прилад', answer: EMPTY_TOKEN, options: ['e', 'h', EMPTY_TOKEN], rule: 'Після довгого i НЕ пишемо e: Maschine.' },
+      { id: 'fw2', topic: 'Fremdwörter', display: 'die Bi[?]liothek', full: 'die Bibliothek', ua: 'бібліотека', answer: 'b', options: ['b', 'p', EMPTY_TOKEN], rule: 'Від грецького biblion — два b та th наприкінці.' },
+      { id: 'fw3', topic: 'Fremdwörter', display: 'der R[?]ythmus', full: 'der Rhythmus', ua: 'ритм', answer: 'h', options: ['h', 't', EMPTY_TOKEN], rule: 'Грецьке походження: Rh- та -th-.' },
+      { id: 'fw4', topic: 'Fremdwörter', display: 'die Atmos[?]äre', full: 'die Atmosphäre', ua: 'атмосфера', answer: 'ph', options: ['ph', 'f', 'v'], rule: 'Пишемо ph та ä → Atmosphäre.' },
+      { id: 'fw5', topic: 'Fremdwörter', display: 'die Katast[?]rophe', full: 'die Katastrophe', ua: 'катастрофа', answer: EMPTY_TOKEN, options: ['e', 'h', EMPTY_TOKEN], rule: 'Зайвих голосних між t і r немає: Katastrophe.' },
+      { id: 'fw6', topic: 'Fremdwörter', display: 'die Dis[?]ussion', full: 'die Diskussion', ua: 'дискусія', answer: 'k', options: ['k', 'c', 'ck'], rule: 'У німецькій пишемо k та подвійне ss → Diskussion.' },
+      { id: 'fw7', topic: 'Fremdwörter', display: 'das Experim[?]nt', full: 'das Experiment', ua: 'експеримент', answer: 'e', options: ['e', 'ä', EMPTY_TOKEN], rule: 'Пишеться через e (немає перевірочного слова з a).' },
+      { id: 'fw8', topic: 'Fremdwörter', display: 'die Karr[?]ere', full: 'die Karriere', ua: 'кар’єра', answer: 'i', options: ['i', 'e', EMPTY_TOKEN], rule: 'Подвійне r та i → Karriere.' },
+      { id: 'fw9', topic: 'Fremdwörter', display: 'die Apo[?]heke', full: 'die Apotheke', ua: 'аптека', answer: 't', options: ['t', 'd', EMPTY_TOKEN], rule: 'Грецьке слово з th → Apotheke.' },
+      { id: 'fw10', topic: 'Fremdwörter', display: 'das [?]heater', full: 'das Theater', ua: 'театр', answer: 'T', options: ['T', 'Th', 'D'], rule: 'Увага: слово Theater починається з Th!' },
+      { id: 'fw11', topic: 'Fremdwörter', display: 'die [?]emokratie', full: 'die Demokratie', ua: 'демократія', answer: 'D', options: ['D', 'T', EMPTY_TOKEN], rule: 'Від грецького demos (народ) → Demokratie.' },
+      { id: 'fw12', topic: 'Fremdwörter', display: 'der [?]ysiker', full: 'der Physiker', ua: 'фізик', answer: 'Ph', options: ['Ph', 'F', 'V'], rule: 'Наука Physik і вчений Physiker пишуться з Ph і y.' },
+      { id: 'fw13', topic: 'Fremdwörter', display: 'das S[?]stem', full: 'das System', ua: 'система', answer: 'y', options: ['y', 'ü', 'i'], rule: 'Fremdwort із грецької: пишеться через y → System.' },
+      { id: 'fw14', topic: 'Fremdwörter', display: 'das G[?]mnasium', full: 'das Gymnasium', ua: 'гімназія', answer: 'y', options: ['y', 'ü', 'i'], rule: 'Твоя школа пишеться через y → Gymnasium.' },
+      { id: 'fw15', topic: 'Fremdwörter', display: 'die P[?]ramide', full: 'die Pyramide', ua: 'піраміда', answer: 'y', options: ['y', 'i', 'ü'], rule: 'Пишеться через y → Pyramide.' },
+      { id: 'fw16', topic: 'Fremdwörter', display: 'der [?]lphabet', full: 'das Alphabet', ua: 'алфавіт', answer: 'A', options: ['A', 'Ah', 'E'], rule: 'Alphabet пишеться з ph всередині.' },
+      { id: 'fw17', topic: 'Fremdwörter', display: 'die [?]antasie', full: 'die Fantasie', ua: 'фантазія', answer: 'F', options: ['F', 'Ph', 'V'], rule: 'За новим правописом стандартно Fantasie (з F).' },
+      { id: 'fw18', topic: 'Fremdwörter', display: 'das [?]otograf', full: 'der Fotograf', ua: 'фотограф', answer: 'F', options: ['F', 'Ph', 'V'], rule: 'Сучасне написання через F: Fotograf, Foto.' },
+      { id: 'fw19', topic: 'Fremdwörter', display: 'die K[?]mputer', full: 'der Computer', ua: 'комп’ютер', answer: 'o', options: ['o', 'u', EMPTY_TOKEN], rule: 'Англійське запозичення: пишемо C-o-m-p-u-t-e-r.' },
+      { id: 'fw20', topic: 'Fremdwörter', display: 'das [?]nterview', full: 'das Interview', ua: 'інтерв’ю', answer: 'I', options: ['I', 'E', EMPTY_TOKEN], rule: 'Англіцизм: пишемо Interview (із -ew).' },
+      { id: 'fw21', topic: 'Fremdwörter', display: 'die [?]ualität', full: 'die Qualität', ua: 'якість', answer: 'Q', options: ['Q', 'K', 'Kw'], rule: 'Звук [kv] у латинських словах пишеться Qu → Qualität.' },
+      { id: 'fw22', topic: 'Fremdwörter', display: 'das [?]iz', full: 'das Quiz', ua: 'вікторина', answer: 'Qu', options: ['Qu', 'Kw', 'K'], rule: 'Пишемо Qu та z наприкінці → Quiz.' },
+      { id: 'fw23', topic: 'Fremdwörter', display: 'die [?]tmosphäre', full: 'die Atmosphäre', ua: 'атмосфера', answer: 'A', options: ['A', 'E', 'Ä'], rule: 'Слово починається з великої A → Atmosphäre.' },
+      { id: 'fw24', topic: 'Fremdwörter', display: 'der [?]ournalist', full: 'der Journalist', ua: 'журналіст', answer: 'J', options: ['J', 'G', 'Sch'], rule: 'Французьке запозичення: на початку J → Journalist.' },
+      { id: 'fw25', topic: 'Fremdwörter', display: 'die [?]arage', full: 'die Garage', ua: 'гараж', answer: 'G', options: ['G', 'J', 'Sch'], rule: 'Французьке слово: пишемо G → Garage.' },
+      { id: 'fw26', topic: 'Fremdwörter', display: 'das [?]rchester', full: 'das Orchester', ua: 'оркестр', answer: 'O', options: ['O', 'U', 'A'], rule: 'Пишеться через O та ch → Orchester.' },
+      { id: 'fw27', topic: 'Fremdwörter', display: 'die [?]hokolade', full: 'die Schokolade', ua: 'шоколад', answer: 'Sc', options: ['Sc', 'S', 'Sh'], rule: 'Німецьке написання з Sch- та одним k → Schokolade.' },
+      { id: 'fw28', topic: 'Fremdwörter', display: 'das [?]estaurant', full: 'das Restaurant', ua: 'ресторан', answer: 'R', options: ['R', 'Rh', EMPTY_TOKEN], rule: 'Французьке запозичення без h → Restaurant.' },
+      { id: 'fw29', topic: 'Fremdwörter', display: 'der [?]espekt', full: 'der Respekt', ua: 'повага', answer: 'R', options: ['R', 'Rh', EMPTY_TOKEN], rule: 'Слово Respekt пишеться з простим R та k.' },
+      { id: 'fw30', topic: 'Fremdwörter', display: 'die [?]ympathie', full: 'die Sympathie', ua: 'симпатія', answer: 'S', options: ['S', 'Z', 'C'], rule: 'Пишеться через S, y та th → Sympathie.' }
+    ];
+
+    // 1.6 Getrennt- und Zusammenschreibung (30 унікальних виразів)
+    const GAP_GETRENNT = [
+      { id: 'gz1', topic: 'Getrennt- und Zusammenschreibung', display: 'kennen[?]lernen', full: 'kennenlernen', ua: 'знайомитися', answer: EMPTY_TOKEN, options: [EMPTY_TOKEN, ' ', '-'], rule: 'Зазвичай пишеться разом → kennenlernen.' },
+      { id: 'gz2', topic: 'Getrennt- und Zusammenschreibung', display: 'spazieren[?]gehen', full: 'spazieren gehen', ua: 'йти гуляти', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Два дієслова поруч пишуться окремо → spazieren gehen.' },
+      { id: 'gz3', topic: 'Getrennt- und Zusammenschreibung', display: 'Auto[?]fahren', full: 'Auto fahren', ua: 'їхати на авто', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Іменник зберігає пряме значення → окремо: Auto fahren.' },
+      { id: 'gz4', topic: 'Getrennt- und Zusammenschreibung', display: 'Rad[?]fahren', full: 'Rad fahren', ua: 'їздити на велосипеді', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Рекомендоване написання окремо → Rad fahren.' },
+      { id: 'gz5', topic: 'Getrennt- und Zusammenschreibung', display: 'zu[?]Hause', full: 'zu Hause', ua: 'вдома', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Стандартно окремо з великої H → zu Hause.' },
+      { id: 'gz6', topic: 'Getrennt- und Zusammenschreibung', display: 'nach[?]Hause', full: 'nach Hause', ua: 'додому', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Окремо з великої H → nach Hause.' },
+      { id: 'gz7', topic: 'Getrennt- und Zusammenschreibung', display: 'auf[?]jeden Fall', full: 'auf jeden Fall', ua: 'у будь-якому випадку', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Прийменникова фраза пишеться окремо.' },
+      { id: 'gz8', topic: 'Getrennt- und Zusammenschreibung', display: 'vor[?]allem', full: 'vor allem', ua: 'передусім', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Завжди окремо → vor allem.' },
+      { id: 'gz9', topic: 'Getrennt- und Zusammenschreibung', display: 'zum[?]Beispiel', full: 'zum Beispiel', ua: 'наприклад', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Окремо з великої B → zum Beispiel.' },
+      { id: 'gz10', topic: 'Getrennt- und Zusammenschreibung', display: 'gar[?]nicht', full: 'gar nicht', ua: 'зовсім ні', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Два окремі слова → gar nicht (або gar kein).' },
+      { id: 'gz11', topic: 'Getrennt- und Zusammenschreibung', display: 'statt[?]finden', full: 'stattfinden', ua: 'відбуватися', answer: EMPTY_TOKEN, options: [EMPTY_TOKEN, ' ', '-'], rule: 'Нерозривне значення дієслова → разом: stattfinden.' },
+      { id: 'gz12', topic: 'Getrennt- und Zusammenschreibung', display: 'teil[?]nehmen', full: 'teilnehmen', ua: 'брати участь', answer: EMPTY_TOKEN, options: [EMPTY_TOKEN, ' ', '-'], rule: 'Усталене дієслово → разом: teilnehmen.' },
+      { id: 'gz13', topic: 'Getrennt- und Zusammenschreibung', display: 'zurück[?]kommen', full: 'zurückkommen', ua: 'повертатися', answer: EMPTY_TOKEN, options: [EMPTY_TOKEN, ' ', '-'], rule: 'Відокремлюваний префікс zurück- в інфінітиві пишеться разом.' },
+      { id: 'gz14', topic: 'Getrennt- und Zusammenschreibung', display: 'weiter[?]machen', full: 'weitermachen', ua: 'продовжувати', answer: EMPTY_TOKEN, options: [EMPTY_TOKEN, ' ', '-'], rule: 'Префікс weiter- в інфінітиві пишеться разом.' },
+      { id: 'gz15', topic: 'Getrennt- und Zusammenschreibung', display: 'einkaufen[?]gehen', full: 'einkaufen gehen', ua: 'йти за покупками', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Два дієслова поруч → окремо: einkaufen gehen.' },
+      { id: 'gz16', topic: 'Getrennt- und Zusammenschreibung', display: 'Fußball[?]spielen', full: 'Fußball spielen', ua: 'грати у футбол', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Іменник + дієслово → окремо: Fußball spielen.' },
+      { id: 'gz17', topic: 'Getrennt- und Zusammenschreibung', display: 'Klavier[?]spielen', full: 'Klavier spielen', ua: 'грати на піаніно', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Окремо → Klavier spielen.' },
+      { id: 'gz18', topic: 'Getrennt- und Zusammenschreibung', display: 'in[?]Frage kommen', full: 'in Frage kommen', ua: 'братися до уваги', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Рекомендовано окремо → in Frage kommen.' },
+      { id: 'gz19', topic: 'Getrennt- und Zusammenschreibung', display: 'so[?]lange', full: 'solange', ua: 'доки / поки', answer: EMPTY_TOKEN, options: [EMPTY_TOKEN, ' ', '-'], rule: 'Як сполучник пишеться разом → solange.' },
+      { id: 'gz20', topic: 'Getrennt- und Zusammenschreibung', display: 'so[?]bald', full: 'sobald', ua: 'щойно / як тільки', answer: EMPTY_TOKEN, options: [EMPTY_TOKEN, ' ', '-'], rule: 'Сполучник пишеться разом → sobald.' },
+      { id: 'gz21', topic: 'Getrennt- und Zusammenschreibung', display: 'irgend[?]wann', full: 'irgendwann', ua: 'колись', answer: EMPTY_TOKEN, options: [EMPTY_TOKEN, ' ', '-'], rule: 'Слова з irgend- завжди пишуться разом → irgendwann.' },
+      { id: 'gz22', topic: 'Getrennt- und Zusammenschreibung', display: 'irgend[?]wo', full: 'irgendwo', ua: 'десь', answer: EMPTY_TOKEN, options: [EMPTY_TOKEN, ' ', '-'], rule: 'Разом із irgend- → irgendwo.' },
+      { id: 'gz23', topic: 'Getrennt- und Zusammenschreibung', display: 'viel[?]leicht', full: 'vielleicht', ua: 'можливо', answer: EMPTY_TOKEN, options: [EMPTY_TOKEN, ' ', '-'], rule: 'Завжди разом → vielleicht.' },
+      { id: 'gz24', topic: 'Getrennt- und Zusammenschreibung', display: 'ins[?]besondere', full: 'insbesondere', ua: 'особливо', answer: EMPTY_TOKEN, options: [EMPTY_TOKEN, ' ', '-'], rule: 'Вставне слово пишеться разом → insbesondere.' },
+      { id: 'gz25', topic: 'Getrennt- und Zusammenschreibung', display: 'ein[?]mal', full: 'einmal', ua: 'одного разу', answer: EMPTY_TOKEN, options: [EMPTY_TOKEN, ' ', '-'], rule: 'Завжди разом → einmal.' },
+      { id: 'gz26', topic: 'Getrennt- und Zusammenschreibung', display: 'noch[?]einmal', full: 'noch einmal', ua: 'ще раз', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Два окремі слова → noch einmal.' },
+      { id: 'gz27', topic: 'Getrennt- und Zusammenschreibung', display: 'auf[?]jedenfall', full: 'auf jeden Fall', ua: 'обов’язково', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Не auf jedenfall! Правильно: auf jeden Fall.' },
+      { id: 'gz28', topic: 'Getrennt- und Zusammenschreibung', display: 'schwarz[?]fahren', full: 'schwarzfahren', ua: 'їхати зайцем', answer: EMPTY_TOKEN, options: [EMPTY_TOKEN, ' ', '-'], rule: 'Переносне значення → пишеться разом: schwarzfahren.' },
+      { id: 'gz29', topic: 'Getrennt- und Zusammenschreibung', display: 'fern[?]sehen', full: 'fernsehen', ua: 'дивитися телевізор', answer: EMPTY_TOKEN, options: [EMPTY_TOKEN, ' ', '-'], rule: 'Єдине значення в інфінітиві → разом: fernsehen.' },
+      { id: 'gz30', topic: 'Getrennt- und Zusammenschreibung', display: 'stehen[?]bleiben', full: 'stehen bleiben', ua: 'зупинитися', answer: ' ', options: [' ', EMPTY_TOKEN, '-'], rule: 'Два дієслова поруч → окремо: stehen bleiben.' }
+    ];
+
+    // 1.7 Низький пріоритет: ähnlich klingende Laute (20 слів — ä/e, äu/eu, f/v/ph, d/t, g/k, b/p)
+    const GAP_LOW_PRIORITY = [
+      { id: 'lp1', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'der [?]ogel', full: 'der Vogel', ua: 'птах', answer: 'V', options: ['V', 'F', 'Ph'], rule: 'Запам’ятай виняток: der Vogel пишеться з V.' },
+      { id: 'lp2', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'h[?]ufig', full: 'häufig', ua: 'часто', answer: 'äu', options: ['äu', 'eu', 'ei'], rule: 'Споріднене слово der Haufen (au → äu) → häufig.' },
+      { id: 'lp3', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'die B[?]ume', full: 'die Bäume', ua: 'дерева', answer: 'äu', options: ['äu', 'eu', 'ei'], rule: 'Однина der Baum (au → äu) → Bäume.' },
+      { id: 'lp4', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'tr[?]umen', full: 'träumen', ua: 'мріяти', answer: 'äu', options: ['äu', 'eu', 'oi'], rule: 'Споріднене слово der Traum → träumen.' },
+      { id: 'lp5', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'der Fr[?]nd', full: 'der Freund', ua: 'друг', answer: 'eu', options: ['eu', 'äu', 'ei'], rule: 'Немає перевірочного слова з au → Freund.' },
+      { id: 'lp6', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'h[?]ren', full: 'hören', ua: 'чути', answer: 'ö', options: ['ö', 'e', 'ä'], rule: 'Пишеться через ö → hören.' },
+      { id: 'lp7', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'die H[?]nde', full: 'die Hände', ua: 'руки', answer: 'ä', options: ['ä', 'e', EMPTY_TOKEN], rule: 'Однина die Hand (a → ä) → Hände.' },
+      { id: 'lp8', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'der B[?]cker', full: 'der Bäcker', ua: 'пекар', answer: 'ä', options: ['ä', 'e', EMPTY_TOKEN], rule: 'Від дієслова backen (a → ä) → Bäcker.' },
+      { id: 'lp9', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'g[?]stern', full: 'gestern', ua: 'вчора', answer: 'e', options: ['e', 'ä', EMPTY_TOKEN], rule: 'Немає спорідненого слова з a → gestern.' },
+      { id: 'lp10', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'f[?]hlen', full: 'fehlen', ua: 'бракувати', answer: 'e', options: ['e', 'ä', EMPTY_TOKEN], rule: 'Пишемо e → fehlen.' },
+      { id: 'lp11', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: '[?]ater', full: 'Vater', ua: 'батько', answer: 'V', options: ['V', 'F', 'Ph'], rule: 'Слово-виняток із початковою V → Vater.' },
+      { id: 'lp12', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: '[?]iel', full: 'viel', ua: 'багато', answer: 'v', options: ['v', 'f', 'ph'], rule: 'Пишеться з v та ie → viel.' },
+      { id: 'lp13', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: '[?]on', full: 'von', ua: 'від / з', answer: 'v', options: ['v', 'f', 'w'], rule: 'Прийменник пишеться з v → von.' },
+      { id: 'lp14', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'der [?]ehler', full: 'der Fehler', ua: 'помилка', answer: 'F', options: ['F', 'V', 'Ph'], rule: 'Звичайна німецька F → Fehler.' },
+      { id: 'lp15', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'der Ele[?]ant', full: 'der Elefant', ua: 'слон', answer: 'f', options: ['f', 'ph', 'v'], rule: 'Сучасне написання з f → Elefant.' },
+      { id: 'lp16', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'der Del[?]in', full: 'der Delfin', ua: 'дельфін', answer: 'f', options: ['f', 'ph', 'v'], rule: 'За новим правописом стандартно f → Delfin.' },
+      { id: 'lp17', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'der Freun[?]', full: 'der Freund', ua: 'друг', answer: 'd', options: ['d', 't', EMPTY_TOKEN], rule: 'Множина die Freunde → d.' },
+      { id: 'lp18', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'ta[?]lich', full: 'täglich', ua: 'щодня', answer: 'g', options: ['g', 'k', 'ch'], rule: 'Споріднене слово der Tag → g.' },
+      { id: 'lp19', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'der Kor[?]', full: 'der Korb', ua: 'кошик', answer: 'b', options: ['b', 'p', EMPTY_TOKEN], rule: 'Множина die Körbe → b.' },
+      { id: 'lp20', topic: 'ä/e, äu/eu, f/v/ph', lowPriority: true, display: 'der [?]and', full: 'der Rand', ua: 'край', answer: 'R', options: ['R', 'Rh', EMPTY_TOKEN], rule: 'Просте німецьке R → Rand.' }
+    ];
+
+    // Об’єднаний масив усіх слів правопису
+    const GAP_WORDS = [
+      ...GAP_GROSS_KLEIN,
+      ...GAP_DEHNUNG,
+      ...GAP_SCHAERFUNG,
+      ...GAP_SLAUTE,
+      ...GAP_FREMDWOERTER,
+      ...GAP_GETRENNT,
+      ...GAP_LOW_PRIORITY
+    ];
+
+    // Тип 2: Виправ помилки в реченні (без змін, 8 речень)
+    const SENTENCE_FIXES = [
+      {
+        id: 'sf1', topic: 's-Laute',
+        sentence: 'Er hofft, das er morgen ins Kino gehen darf.',
+        ua: 'Він сподівається, що зможе завтра піти в кіно.',
+        wrongWord: 'das',
+        options: ['dass', 'daß', 'des'],
+        answer: 'dass',
+        rule: 'Сполучник "що" (не можна замінити на dieses/welches) завжди пишеться з двома s: dass.'
+      },
+      {
+        id: 'sf2', topic: 'Groß- und Kleinschreibung',
+        sentence: 'Im dunkeln habe ich das Geräusch sofort gehört.',
+        ua: 'У темряві я одразу почула цей звук.',
+        wrongWord: 'dunkeln',
+        options: ['Dunkeln', 'dunkel', 'Dunkel'],
+        answer: 'Dunkeln',
+        rule: 'Після прийменника im (= in dem) прикметник стає іменником (Substantivierung) → Im Dunkeln.'
+      },
+      {
+        id: 'sf3', topic: 'Getrennt- und Zusammenschreibung',
+        sentence: 'Am Wochenende möchte ich meine neue Freundin kennen lernen.',
+        ua: 'На вихідних я хочу познайомитися зі своєю новою подругою.',
+        wrongWord: 'kennen lernen',
+        targetDisplay: 'kennen',
+        options: ['kennenlernen', 'Kennenlernen', 'kennen-lernen'],
+        answer: 'kennenlernen',
+        rule: 'За чинним правописом "kennenlernen" у значенні "знайомитися" пишеться разом.'
+      },
+      {
+        id: 'sf4', topic: 'Groß- und Kleinschreibung',
+        sentence: 'Hast du heute schon etwas schönes erlebt?',
+        ua: 'Ти сьогодні вже пережила щось гарне?',
+        wrongWord: 'schönes',
+        options: ['Schönes', 'schöne', 'Schöne'],
+        answer: 'Schönes',
+        rule: 'Після слів etwas, nichts, viel, wenig прикметник пишеться з великої літери: etwas Schönes.'
+      },
+      {
+        id: 'sf5', topic: 'Groß- und Kleinschreibung',
+        sentence: 'Das lesen von spannenden Romanen macht mir großen Spaß.',
+        ua: 'Читання захопливих романів приносить мені велике задоволення.',
+        wrongWord: 'lesen',
+        options: ['Lesen', 'lesend', 'gelesen'],
+        answer: 'Lesen',
+        rule: 'Артикль "das" перетворює дієслово на іменник (Substantivierung) → das Lesen.'
+      },
+      {
+        id: 'sf6', topic: 'Getrennt- und Zusammenschreibung',
+        sentence: 'Mein Bruder lernt gerade, wie man Autofährt.',
+        ua: 'Мій брат зараз вчиться водити машину.',
+        wrongWord: 'Autofährt',
+        options: ['Auto fährt', 'autofährt', 'auto fährt'],
+        answer: 'Auto fährt',
+        rule: 'Іменник + дієслово, які зберігають своє пряме значення (їхати на авто), пишуться окремо: Auto fahren.'
+      },
+      {
+        id: 'sf7', topic: 's-Laute',
+        sentence: 'Nach dem Sport trinke ich ein grosses Glas Wasser.',
+        ua: 'Після спорту я п’ю велику склянку води.',
+        wrongWord: 'grosses',
+        options: ['großes', 'groses', 'groß'],
+        answer: 'großes',
+        rule: 'У слові groß голосний o довгий, тому пишеться ß (ніколи ss): großes.'
+      },
+      {
+        id: 'sf8', topic: 'Fremdwörter',
+        sentence: 'Wir führen im Unterricht ein interessantes Experimänt durch.',
+        ua: 'Ми проводимо на уроці цікавий експеримент.',
+        wrongWord: 'Experimänt',
+        options: ['Experiment', 'Experimend', 'Exsperiment'],
+        answer: 'Experiment',
+        rule: 'Слово Experiment пишеться через e (немає перевірочного слова з a).'
+      }
+    ];
+
+    // Тип 3: Синоніми «Wort-Killer» — 15 базових слів × 4 синоніми = 60 синонімів
+    const SYNONYM_GROUPS = [
+      { base: 'sagen', baseUa: 'казати', items: [
+        { word: 'betonen', ua: 'підкреслювати', hint: 'Die Lehrerin ___ die Regel noch einmal.' },
+        { word: 'behaupten', ua: 'стверджувати', hint: 'Er ___ einfach, er sei unschuldig.' },
+        { word: 'erwidern', ua: 'відповідати / заперечувати', hint: 'Auf diese Frage konnte er nichts ___ .' },
+        { word: 'bemerken', ua: 'зауважувати', hint: 'Am Ende des Textes ___ der Autor etwas Wichtiges.' }
+      ]},
+      { base: 'gehen', baseUa: 'йти', items: [
+        { word: 'eilen', ua: 'поспішати', hint: 'Wir müssen zum Bahnhof ___ .' },
+        { word: 'schlendern', ua: 'неспішно прогулюватися', hint: 'Am Sonntag ___ wir durch den Park.' },
+        { word: 'stürmen', ua: 'стрімко вриватися / мчати', hint: 'Wütend ___ er aus dem Zimmer.' },
+        { word: 'betreten', ua: 'заходити (в приміщення)', hint: 'Sie ___ vorsichtig die dunkle Bibliothek.' }
+      ]},
+      { base: 'machen', baseUa: 'робити', items: [
+        { word: 'durchführen', ua: 'проводити (експеримент)', hint: 'Wir wollen morgen ein Projekt ___ .' },
+        { word: 'gestalten', ua: 'оформлювати / створювати', hint: 'Wie willst du dein Plakat ___ ?' },
+        { word: 'erzeugen', ua: 'виробляти / створювати', hint: 'Windräder ___ grünen Strom.' },
+        { word: 'erreichen', ua: 'досягати', hint: 'Mit Fleiß kannst du dein Ziel ___ .' }
+      ]},
+      { base: 'gut', baseUa: 'добрий / гарний', items: [
+        { word: 'hervorragend', ua: 'відмінний / видатний', hint: 'Das war eine ___ Leistung!' },
+        { word: 'ausgezeichnet', ua: 'чудовий / бездоганний', hint: 'Deine Idee ist wirklich ___ .' },
+        { word: 'beeindruckend', ua: 'вражаючий', hint: 'Die Aussicht vom Berg ist ___ .' },
+        { word: 'gelungen', ua: 'вдалий', hint: 'Der Aufsatz ist dir sehr ___ .' }
+      ]},
+      { base: 'schlecht', baseUa: 'поганий', items: [
+        { word: 'mangelhaft', ua: 'недостатній', hint: 'Seine Vorbereitung war leider ___ .' },
+        { word: 'unzureichend', ua: 'незадовільний', hint: 'Die Beweise sind ___ .' },
+        { word: 'enttäuschend', ua: 'розчаровуючий', hint: 'Das Ergebnis war ziemlich ___ .' },
+        { word: 'negativ', ua: 'негативний', hint: 'Das hatte ___ Folgen für alle.' }
+      ]},
+      { base: 'groß', baseUa: 'великий', items: [
+        { word: 'riesig', ua: 'величезний', hint: 'Auf dem Platz stand ein ___ Baum.' },
+        { word: 'gewaltig', ua: 'могутній / колосальний', hint: 'Das ist eine ___ Aufgabe.' },
+        { word: 'enorm', ua: 'надзвичайно великий', hint: 'Er hat ___ Fortschritte gemacht.' },
+        { word: 'umfangreich', ua: 'обсяжний / детальний', hint: 'Das Buch ist sehr ___ .' }
+      ]},
+      { base: 'klein', baseUa: 'малий', items: [
+        { word: 'winzig', ua: 'крихітний', hint: 'Auf dem Blatt saß ein ___ Käfer.' },
+        { word: 'gering', ua: 'незначний', hint: 'Die Chance war nur sehr ___ .' },
+        { word: 'minimal', ua: 'мінімальний', hint: 'Der Unterschied ist ___ .' },
+        { word: 'knapp', ua: 'скупий / короткий / впритул', hint: 'Wir haben nur eine ___ Antwort bekommen.' }
+      ]},
+      { base: 'schön', baseUa: 'гарний', items: [
+        { word: 'wunderschön', ua: 'прекрасний', hint: 'Das war ein ___ Urlaub.' },
+        { word: 'herrlich', ua: 'чудовий (про погоду)', hint: 'Heute ist ___ Wetter!' },
+        { word: 'faszinierend', ua: 'захопливий / чарівний', hint: 'Die Geschichte ist wirklich ___ .' },
+        { word: 'bezaubernd', ua: 'чарівний', hint: 'Das alte Dorf sieht ___ aus.' }
+      ]},
+      { base: 'wichtig', baseUa: 'важливий', items: [
+        { word: 'bedeutend', ua: 'значущий / вагомий', hint: 'Das war ein ___ Ereignis.' },
+        { word: 'wesentlich', ua: 'суттєвий', hint: 'Das ist ein ___ Unterschied.' },
+        { word: 'entscheidend', ua: 'вирішальний', hint: 'Heute fällt die ___ Entscheidung.' },
+        { word: 'zentral', ua: 'центральний / головний', hint: 'Das ist ein ___ Thema im Buch.' }
+      ]},
+      { base: 'denken', baseUa: 'думати', items: [
+        { word: 'überlegen', ua: 'обмірковувати', hint: 'Lass mich kurz ___ .' },
+        { word: 'vermuten', ua: 'припускати', hint: 'Ich ___ , dass er zu spät kommt.' },
+        { word: 'annehmen', ua: 'вважати / допускати', hint: 'Man kann ___ , dass es stimmt.' },
+        { word: 'bezweifeln', ua: 'сумніватися', hint: 'Ich ___ seine Erklärung.' }
+      ]},
+      { base: 'sehen', baseUa: 'бачити', items: [
+        { word: 'beobachten', ua: 'спостерігати', hint: 'Wir ___ die Vögel im Garten.' },
+        { word: 'erkennen', ua: 'впізнавати / усвідомлювати', hint: 'Man kann das Problem klar ___ .' },
+        { word: 'entdecken', ua: 'відкривати / помічати', hint: 'Ich habe ein neues Café ___ .' },
+        { word: 'bemerken', ua: 'помічати', hint: 'Hast du seinen neuen Stil ___ ?' }
+      ]},
+      { base: 'bekommen', baseUa: 'отримувати', items: [
+        { word: 'erhalten', ua: 'отримувати (офіційно)', hint: 'Sie hat einen Brief ___ .' },
+        { word: 'empfangen', ua: 'приймати / зустрічати', hint: 'Wir ___ heute Gäste.' },
+        { word: 'gewinnen', ua: 'здобувати / вигравати', hint: 'Er konnte den Preis ___ .' },
+        { word: 'erwerben', ua: 'набувати (знання)', hint: 'In der Schule ___ wir viele Fähigkeiten.' }
+      ]},
+      { base: 'anfangen', baseUa: 'починати', items: [
+        { word: 'beginnen', ua: 'розпочинати', hint: 'Der Unterricht ___ um acht Uhr.' },
+        { word: 'starten', ua: 'стартувати / запускати', hint: 'Wir ___ das neue Projekt morgen.' },
+        { word: 'einleiten', ua: 'вводити / відкривати', hint: 'Mit diesem Satz kannst du den Text ___ .' },
+        { word: 'eröffnen', ua: 'відкривати (подію)', hint: 'Der Direktor ___ das Fest.' }
+      ]},
+      { base: 'aufhören', baseUa: 'переставати / закінчувати', items: [
+        { word: 'beenden', ua: 'завершувати', hint: 'Bitte ___ deine Aufgabe bis Freitag.' },
+        { word: 'abbrechen', ua: 'переривати', hint: 'Wegen Regen mussten wir das Spiel ___ .' },
+        { word: 'einstellen', ua: 'припиняти', hint: 'Die Firma ___ die Produktion.' },
+        { word: 'stoppen', ua: 'зупиняти', hint: 'Wir müssen die Zeit ___ .' }
+      ]},
+      { base: 'schnell', baseUa: 'швидко / швидкий', items: [
+        { word: 'rasch', ua: 'швидкий / оперативний', hint: 'Wir brauchen eine ___ Lösung.' },
+        { word: 'zügig', ua: 'жвавий / без затримок', hint: 'Sie arbeitet sehr ___ .' },
+        { word: 'blitzschnell', ua: 'блискавичний', hint: 'Er hat ___ reagiert.' },
+        { word: 'sofort', ua: 'негайно', hint: 'Komm bitte ___ her!' }
+      ]}
+    ];
+
+    // Автоматично генеруємо плаский масив SYNONYMS із 3 рівнями підказок
+    const SYNONYMS = [];
+    SYNONYM_GROUPS.forEach((group, gIdx) => {
+      group.items.forEach((item, iIdx) => {
+        const w = item.word;
+        const mask = w[0] + ' ' + '_ '.repeat(w.length - 1).trim();
+        SYNONYMS.push({
+          id: `syn_${gIdx}_${iIdx}`,
+          topic: 'Синоніми',
+          base: group.base,
+          baseUa: group.baseUa,
+          contextDe: item.hint,
+          contextUa: `Заміни «${group.base}» на слово зі значенням «${item.ua}».`,
+          answer: w,
+          accept: [w],
+          hints: [
+            `Рівень 1 (UA-відтінок): «${item.ua}»`,
+            `Рівень 2 (Маска): ${mask} (${w.length} літер)`,
+            `Рівень 3 (Приклад): ${item.hint.replace('___', w)}`
+          ],
+          rule: `Синонім «${w}» (${item.ua}) звучить у творі набагато виразніше, ніж просте «${group.base}».`
+        });
+      });
+    });
+
+    // Тип 4: 50 УНІКАЛЬНИХ REDEWENDUNGEN
+    const REDEWENDUNGEN = [
+      { id: 'rw1', topic: 'Redewendungen', situationUa: 'Вона коротко і влучно сформулювала головну думку.', situationDe: 'Sie hat das Problem kurz und genau erklärt.', answer: 'auf den Punkt bringen', options: ['auf den Punkt bringen', 'in Kauf nehmen', 'ein Auge zudrücken'], literalUa: '«принести на точку»', meaningUa: 'влучно сформулювати суть' },
+      { id: 'rw2', topic: 'Redewendungen', situationUa: 'Якщо хочеш жити в центрі, доведеться змиритися з шумом.', situationDe: 'Wenn man im Zentrum wohnt, muss man den Lärm akzeptieren.', answer: 'in Kauf nehmen', options: ['reinen Tisch machen', 'in Kauf nehmen', 'ins Schwarze treffen'], literalUa: '«взяти в покупку»', meaningUa: 'змиритися з незручностями' },
+      { id: 'rw3', topic: 'Redewendungen', situationUa: 'Спорт відіграє велику роль у її житті.', situationDe: 'Sport ist sehr wichtig in ihrem Leben.', answer: 'eine wichtige Rolle spielen', options: ['aus der Haut fahren', 'eine wichtige Rolle spielen', 'zu dem Entschluss kommen'], literalUa: '«грати важливу роль»', meaningUa: 'мати велике значення' },
+      { id: 'rw4', topic: 'Redewendungen', situationUa: 'Після довгих роздумів він вирішив змінити школу.', situationDe: 'Nach langem Nachdenken hat er sich entschieden.', answer: 'zu dem Entschluss kommen', options: ['zu dem Entschluss kommen', 'unter die Arme greifen', 'auf den Punkt bringen'], literalUa: '«прийти до рішення»', meaningUa: 'ухвалити рішення' },
+      { id: 'rw5', topic: 'Redewendungen', situationUa: 'Друзі допомогли мені з переїздом.', situationDe: 'Meine Freunde haben mir beim Umzug geholfen.', answer: 'jemandem unter die Arme greifen', options: ['ein Auge zudrücken', 'jemandem unter die Arme greifen', 'in Kauf nehmen'], literalUa: '«підхопити під руки»', meaningUa: 'допомогти / підтримати' },
+      { id: 'rw6', topic: 'Redewendungen', situationUa: 'Своїм зауваженням ти влучив точно в ціль!', situationDe: 'Mit deinem Kommentar hast du genau recht gehabt!', answer: 'ins Schwarze treffen', options: ['ins Schwarze treffen', 'reinen Tisch machen', 'aus der Haut fahren'], literalUa: '«влучити в чорне»', meaningUa: 'поцілити в саму суть' },
+      { id: 'rw7', topic: 'Redewendungen', situationUa: 'Вона ледь не вибухнула від злості.', situationDe: 'Als sie das Chaos sah, wurde sie extrem wütend.', answer: 'aus der Haut fahren', options: ['eine wichtige Rolle spielen', 'auf den Punkt bringen', 'aus der Haut fahren'], literalUa: '«вискочити зі шкіри»', meaningUa: 'вийти з себе, розгніватися' },
+      { id: 'rw8', topic: 'Redewendungen', situationUa: 'Потрібно відверто поговорити і владнати всі конфлікти.', situationDe: 'Wir müssen alles ehrlich klären und neu anfangen.', answer: 'reinen Tisch machen', options: ['reinen Tisch machen', 'ins Schwarze treffen', 'in Kauf nehmen'], literalUa: '«зробити стіл чистим»', meaningUa: 'з’ясувати всі непорозуміння' },
+      { id: 'rw9', topic: 'Redewendungen', situationUa: 'Цього разу вчителька заплющила очі на запізнення.', situationDe: 'Diesmal hat die Lehrerin die Verspätung ignoriert.', answer: 'ein Auge zudrücken', options: ['ein Auge zudrücken', 'zu dem Entschluss kommen', 'unter die Arme greifen'], literalUa: '«приплющити одне око»', meaningUa: 'поблажливо поставитися' },
+      { id: 'rw10', topic: 'Redewendungen', situationUa: 'Ця фраза точно передає ситуацію!', situationDe: 'Dieser Satz beschreibt die Lage absolut perfekt!', answer: 'den Nagel auf den Kopf treffen', options: ['den Nagel auf den Kopf treffen', 'aus der Haut fahren', 'in Kauf nehmen'], literalUa: '«вдарити цвях по капелюшку»', meaningUa: 'сказати дуже влучно' },
+      { id: 'rw11', topic: 'Redewendungen', situationUa: 'Він взяв відповідальність на себе.', situationDe: 'Er übernimmt die Verantwortung für seine Tat.', answer: 'Verantwortung übernehmen', options: ['Verantwortung übernehmen', 'den Kopf verlieren', 'ins Wasser fallen'], literalUa: '«перейняти відповідальність»', meaningUa: 'взяти відповідальність' },
+      { id: 'rw12', topic: 'Redewendungen', situationUa: 'Вечірка на природі зірвалася через дощ.', situationDe: 'Das Fest wurde wegen des Regens abgesagt.', answer: 'ins Wasser fallen', options: ['ins Wasser fallen', 'Hals über Kopf', 'im Stich lassen'], literalUa: '«впасти у воду»', meaningUa: 'зірватися / не відбутися' },
+      { id: 'rw13', topic: 'Redewendungen', situationUa: 'Не кидай мене в біді!', situationDe: 'Verlass mich nicht, wenn ich Hilfe brauche!', answer: 'jemanden im Stich lassen', options: ['jemanden im Stich lassen', 'in Fahrt kommen', 'am Ball bleiben'], literalUa: '«залишити в уколі»', meaningUa: 'кинути напризволяще' },
+      { id: 'rw14', topic: 'Redewendungen', situationUa: 'Не здавайся, продовжуй тренуватися!', situationDe: 'Gib nicht auf und mach weiter!', answer: 'am Ball bleiben', options: ['am Ball bleiben', 'Schwein haben', 'schwarzsehen'], literalUa: '«залишатися біля м’яча»', meaningUa: 'не втрачати темпу, продовжувати' },
+      { id: 'rw15', topic: 'Redewendungen', situationUa: 'Тобі сьогодні неймовірно пощастило!', situationDe: 'Du hattest heute wirklich viel Glück!', answer: 'Schwein haben', options: ['Schwein haben', 'Pech haben', 'Öl ins Feuer gießen'], literalUa: '«мати свиню»', meaningUa: 'крупно пощастити' },
+      { id: 'rw16', topic: 'Redewendungen', situationUa: 'Ти лише погіршуєш конфлікт своїми словами.', situationDe: 'Du machst den Streit noch schlimmer.', answer: 'Öl ins Feuer gießen', options: ['Öl ins Feuer gießen', 'Gras darüber wachsen lassen', 'alles auf eine Karte setzen'], literalUa: '«лити олію у вогонь»', meaningUa: 'підливати масла у вогонь' },
+      { id: 'rw17', topic: 'Redewendungen', situationUa: 'Нехай час усе залікує, забудьмо сварку.', situationDe: 'Lass uns den Streit mit der Zeit vergessen.', answer: 'Gras darüber wachsen lassen', options: ['Gras darüber wachsen lassen', 'den Faden verlieren', 'auf der Leitung stehen'], literalUa: '«дати траві прорости над цим»', meaningUa: 'дати справі забутися' },
+      { id: 'rw18', topic: 'Redewendungen', situationUa: 'Я збилася з думки під час доповіді.', situationDe: 'Ich habe vergessen, was ich sagen wollte.', answer: 'den Faden verlieren', options: ['den Faden verlieren', 'Farbe bekennen', 'das Eis brechen'], literalUa: '«втратити нитку»', meaningUa: 'збитися з думки' },
+      { id: 'rw19', topic: 'Redewendungen', situationUa: 'Вибач, я сьогодні трохи повільно розумію.', situationDe: 'Entschuldigung, ich verstehe es gerade nicht.', answer: 'auf der Leitung stehen', options: ['auf der Leitung stehen', 'die Daumen drücken', 'die Nase voll haben'], literalUa: '«стояти на дроті»', meaningUa: 'не доганяти, повільно розуміти' },
+      { id: 'rw20', topic: 'Redewendungen', situationUa: 'Я тримаю за тебе кулаки на контрольній!', situationDe: 'Ich wünsche dir viel Erfolg bei der Prüfung!', answer: 'jemandem die Daumen drücken', options: ['jemandem die Daumen drücken', 'den Kopf hängen lassen', 'ins kalte Wasser springen'], literalUa: '«тиснути великі пальці»', meaningUa: 'вболівати за когось, бажати удачі' },
+      { id: 'rw21', topic: 'Redewendungen', situationUa: 'Мені це все вже набридло по горло!', situationDe: 'Ich habe wirklich genug davon!', answer: 'die Nase voll haben', options: ['die Nase voll haben', 'die Ohren spitzen', 'auf Nummer sicher gehen'], literalUa: '«мати повний ніс»', meaningUa: 'бути ситим по горло' },
+      { id: 'rw22', topic: 'Redewendungen', situationUa: 'Не сумуй, усе ще налагодиться!', situationDe: 'Sei nicht traurig, es wird wieder gut!', answer: 'den Kopf hängen lassen', options: ['den Kopf hängen lassen', 'eine Extrawurst bekommen', 'aus allen Wolken fallen'], literalUa: '«опускати голову»', meaningUa: 'вішати носа, сумувати' },
+      { id: 'rw23', topic: 'Redewendungen', situationUa: 'Вона сміливо взялася за нову невідому справу.', situationDe: 'Sie hat etwas völlig Neues sofort versucht.', answer: 'ins kalte Wasser springen', options: ['ins kalte Wasser springen', 'den Vogel abschießen', 'ein Blatt vor den Mund nehmen'], literalUa: '«стрибнути в холодну воду»', meaningUa: 'ризикнути почати нову справу' },
+      { id: 'rw24', topic: 'Redewendungen', situationUa: 'Слухайте уважно, зараз буде важливо!', situationDe: 'Hört jetzt bitte sehr genau zu!', answer: 'die Ohren spitzen', options: ['die Ohren spitzen', 'Tomaten auf den Augen haben', 'zwei Fliegen mit einer Klappe schlagen'], literalUa: '«нагострити вуха»', meaningUa: 'уважно слухати' },
+      { id: 'rw25', topic: 'Redewendungen', situationUa: 'Краще перестрахуватися і все перевірити двічі.', situationDe: 'Ich will kein Risiko eingehen.', answer: 'auf Nummer sicher gehen', options: ['auf Nummer sicher gehen', 'in die Hose gehen', 'über seinen Schatten springen'], literalUa: '«йти на безпечний номер»', meaningUa: 'діяти напевно, без ризику' },
+      { id: 'rw26', topic: 'Redewendungen', situationUa: 'Я була вражена, коли почула цю новину!', situationDe: 'Diese Nachricht hat mich total überrascht!', answer: 'aus allen Wolken fallen', options: ['aus allen Wolken fallen', 'im siebten Himmel sein', 'auf den ersten Blick'], literalUa: '«впасти з усіх хмар»', meaningUa: 'бути шокованим / ошелешеним' },
+      { id: 'rw27', topic: 'Redewendungen', situationUa: 'Вона неймовірно щаслива сьогодні.', situationDe: 'Sie ist heute unglaublich glücklich.', answer: 'im siebten Himmel sein', options: ['im siebten Himmel sein', 'schwarzsehen', 'die Kurve kriegen'], literalUa: '«бути на сьомому небі»', meaningUa: 'бути на сьомому небі від щастя' },
+      { id: 'rw28', topic: 'Redewendungen', situationUa: 'Не дивися на все так песимістично.', situationDe: 'Denk nicht so negativ über die Zukunft.', answer: 'schwarzsehen', options: ['schwarzsehen', 'blau machen', 'rot sehen'], literalUa: '«бачити чорне»', meaningUa: 'бути песимістом' },
+      { id: 'rw29', topic: 'Redewendungen', situationUa: 'Він смішно віджартувався і зняв напругу.', situationDe: 'Er hat die angespannte Stimmung entspannt.', answer: 'das Eis brechen', options: ['das Eis brechen', 'Feuer fangen', 'Luft schnappen'], literalUa: '«розбити лід»', meaningUa: 'зняти незручність / напругу' },
+      { id: 'rw30', topic: 'Redewendungen', situationUa: 'Треба висловити свою чесну думку.', situationDe: 'Man muss endlich ehrlich seine Meinung sagen.', answer: 'Farbe bekennen', options: ['Farbe bekennen', 'um den heißen Brei reden', 'auf großem Fuß leben'], literalUa: '«зізнатися у кольорі»', meaningUa: 'відкрито показати свою позицію' },
+      { id: 'rw31', topic: 'Redewendungen', situationUa: 'Не ходи навколо та навколо, кажи прямо!', situationDe: 'Sag es direkt ohne Umwege!', answer: 'um den heißen Brei reden', options: ['um den heißen Brei reden', 'auf Wolke sieben schweben', 'in letzter Minute'], literalUa: '«говорити навколо гарячої каші»', meaningUa: 'ходити навкруги теми' },
+      { id: 'rw32', topic: 'Redewendungen', situationUa: 'Він встиг сісти в поїзд в останню мить.', situationDe: 'Er hat es gerade noch rechtzeitig geschafft.', answer: 'in letzter Minute', options: ['in letzter Minute', 'auf Anhieb', 'unter vier Augen'], literalUa: '«в останню хвилину»', meaningUa: 'в останній момент' },
+      { id: 'rw33', topic: 'Redewendungen', situationUa: 'Нам треба поговорити віч-на-віч.', situationDe: 'Wir müssen privat miteinander sprechen.', answer: 'unter vier Augen', options: ['unter vier Augen', 'auf keinen Fall', 'Hand in Hand'], literalUa: '«під чотирма очима»', meaningUa: 'наодинці, без свідків' },
+      { id: 'rw34', topic: 'Redewendungen', situationUa: 'У неї все вийшло з першої спроби.', situationDe: 'Es hat sofort beim ersten Mal geklappt.', answer: 'auf Anhieb', options: ['auf Anhieb', 'im Handumdrehen', 'von Anfang an'], literalUa: '«з одного удару»', meaningUa: 'з першого разу' },
+      { id: 'rw35', topic: 'Redewendungen', situationUa: 'Він усе прибрав за лічені секунди.', situationDe: 'Er hat alles extrem schnell erledigt.', answer: 'im Handumdrehen', options: ['im Handumdrehen', 'Schritt für Schritt', 'Tag und Nacht'], literalUa: '«за один поворот руки»', meaningUa: 'дуже швидко, миттєво' },
+      { id: 'rw36', topic: 'Redewendungen', situationUa: 'Однією дією ми вирішили дві проблеми!', situationDe: 'Mit einer Aktion haben wir zwei Probleme gelöst.', answer: 'zwei Fliegen mit einer Klappe schlagen', options: ['zwei Fliegen mit einer Klappe schlagen', 'das Kind beim Namen nennen', 'ins Fett­näpfchen treten'], literalUa: '«вбити двох мух однією мухобійкою»', meaningUa: 'вбити двох зайців одним пострілом' },
+      { id: 'rw37', topic: 'Redewendungen', situationUa: 'Він випадково сказав щось незручне.', situationDe: 'Er hat aus Versehen etwas Peinliches gesagt.', answer: 'ins Fettnäpfchen treten', options: ['ins Fettnäpfchen treten', 'jemandem den Rücken stärken', 'auf dem Holzweg sein'], literalUa: '«наступити в мисочку з жиром»', meaningUa: 'сісти в калюжу, сказати недоречне' },
+      { id: 'rw38', topic: 'Redewendungen', situationUa: 'Ти глибоко помиляєшся у своїх висновках.', situationDe: 'Du liegst mit deiner Vermutung völlig falsch.', answer: 'auf dem Holzweg sein', options: ['auf dem Holzweg sein', 'den Überblick behalten', 'eine Rolle spielen'], literalUa: '«бути на дерев’яній дорозі»', meaningUa: 'помилятися, йти хибним шляхом' },
+      { id: 'rw39', topic: 'Redewendungen', situationUa: 'Батьки завжди підтримують її в складний час.', situationDe: 'Ihre Eltern unterstützen sie immer.', answer: 'jemandem den Rücken stärken', options: ['jemandem den Rücken stärken', 'auf eigene Faust', 'aus der Reihe tanzen'], literalUa: '«зміцнювати комусь спину»', meaningUa: 'підтримувати, бути опорою' },
+      { id: 'rw40', topic: 'Redewendungen', situationUa: 'Важливо зберігати загальну картину подій.', situationDe: 'Es ist wichtig, die Kontrolle zu behalten.', answer: 'den Überblick behalten', options: ['den Überblick behalten', 'in Frage stellen', 'in Betracht ziehen'], literalUa: '«зберігати огляд»', meaningUa: 'не втрачати контроль / розуміння ситуації' },
+      { id: 'rw41', topic: 'Redewendungen', situationUa: 'Цю ідею варто взяти до уваги.', situationDe: 'Man sollte diese Option ernsthaft bedenken.', answer: 'in Betracht ziehen', options: ['in Betracht ziehen', 'zum Ausdruck bringen', 'zur Verfügung stehen'], literalUa: '«тягнути в розгляд»', meaningUa: 'брати до уваги, розглядати' },
+      { id: 'rw42', topic: 'Redewendungen', situationUa: 'Автор виражає свою тривогу в цьому реченні.', situationDe: 'Der Autor zeigt seine Sorge in diesem Satz.', answer: 'zum Ausdruck bringen', options: ['zum Ausdruck bringen', 'in Kauf nehmen', 'aufs Spiel setzen'], literalUa: '«приносити до виразу»', meaningUa: 'виражати (думку, почуття)' },
+      { id: 'rw43', topic: 'Redewendungen', situationUa: 'Він поставив на кін усе заради перемоги.', situationDe: 'Er hat alles riskiert, um zu gewinnen.', answer: 'etwas aufs Spiel setzen', options: ['etwas aufs Spiel setzen', 'in den Vordergrund rücken', 'zur Sprache kommen'], literalUa: '«ставити щось на гру»', meaningUa: 'ризикувати чимось' },
+      { id: 'rw44', topic: 'Redewendungen', situationUa: 'Ця тема часто піднімається на уроці.', situationDe: 'Dieses Thema wird oft besprochen.', answer: 'zur Sprache kommen', options: ['zur Sprache kommen', 'einen Schluss ziehen', 'auf der Hand liegen'], literalUa: '«прийти до мови»', meaningUa: 'бути обговореним' },
+      { id: 'rw45', topic: 'Redewendungen', situationUa: 'З цього тексту можна зробити чіткий висновок.', situationDe: 'Daraus lässt sich eine klare Folgerung ableiten.', answer: 'einen Schluss ziehen', options: ['einen Schluss ziehen', 'aus dem Auge verlieren', 'über den Tellerrand schauen'], literalUa: '«тягнути висновок»', meaningUa: 'робити висновок' },
+      { id: 'rw46', topic: 'Redewendungen', situationUa: 'Очевидно, що він має рацію.', situationDe: 'Es ist für jeden sofort klar, dass er recht hat.', answer: 'auf der Hand liegen', options: ['auf der Hand liegen', 'auf den Grund gehen', 'in Gang setzen'], literalUa: '«лежати на долоні»', meaningUa: 'бути очевидним' },
+      { id: 'rw47', topic: 'Redewendungen', situationUa: 'Ми хочемо докопатися до справжньої причини.', situationDe: 'Wir wollen die wahre Ursache herausfinden.', answer: 'einer Sache auf den Grund gehen', options: ['einer Sache auf den Grund gehen', 'Zeit in Anspruch nehmen', 'im Vergleich zu'], literalUa: '«йти на дно справи»', meaningUa: 'ретельно розібратися в суті' },
+      { id: 'rw48', topic: 'Redewendungen', situationUa: 'Ця робота займає багато часу.', situationDe: 'Diese Aufgabe braucht sehr viel Zeit.', answer: 'viel Zeit in Anspruch nehmen', options: ['viel Zeit in Anspruch nehmen', 'außer Frage stehen', 'zur Folge haben'], literalUa: '«брати час у вимогу»', meaningUa: 'забирати багато часу' },
+      { id: 'rw49', topic: 'Redewendungen', situationUa: 'Немає жодного сумніву, що вона готова.', situationDe: 'Es ist absolut sicher, dass sie bereit ist.', answer: 'außer Frage stehen', options: ['außer Frage stehen', 'ins Gewicht fallen', 'zum Vorschein kommen'], literalUa: '«стояти поза питанням»', meaningUa: 'бути беззаперечним фактом' },
+      { id: 'rw50', topic: 'Redewendungen', situationUa: 'Помилка призвела до великих проблем.', situationDe: 'Der Fehler führte zu großen Problemen.', answer: 'Probleme zur Folge haben', options: ['Probleme zur Folge haben', 'in die Tat umsetzen', 'an Bedeutung gewinnen'], literalUa: '«мати проблеми наслідком»', meaningUa: 'призводити до проблем' }
+    ];
+
+    // Тип 5: Детектив правил (2 великі кнопки)
+    const QUICK_RULES = [
+      { id: 'qr1', topic: 's-Laute', prompt: 'Ich glaube, [?] es morgen regnet.', ua: 'Я думаю, що завтра буде дощ.', btnA: 'das', btnB: 'dass', answer: 'dass', rule: 'Сполучник "що" — не можна замінити на dieses/welches → dass.' },
+      { id: 'qr2', topic: 's-Laute', prompt: 'Das Buch, [?] ich lese, ist spannend.', ua: 'Книга, яку я читаю, захоплива.', btnA: 'das', btnB: 'dass', answer: 'das', rule: 'Відносний займенник (можна замінити на welches) → das.' },
+      { id: 'qr3', topic: 'Groß- und Kleinschreibung', prompt: 'im [?]unkeln spazieren', ua: 'гуляти в темряві', btnA: 'D (велика)', btnB: 'd (мала)', answer: 'D (велика)', rule: 'Після im (= in dem) слово стає іменником → im Dunkeln.' },
+      { id: 'qr4', topic: 'Groß- und Kleinschreibung', prompt: 'etwas [?]eues entdecken', ua: 'відкрити щось нове', btnA: 'N (велика)', btnB: 'n (мала)', answer: 'N (велика)', rule: 'Після etwas / nichts / viel прикметник пишемо з великої → etwas Neues.' },
+      { id: 'qr5', topic: 'Groß- und Kleinschreibung', prompt: 'Das Kind spielt [?]aut.', ua: 'Дитина грається голосно.', btnA: 'L (велика)', btnB: 'l (мала)', answer: 'l (мала)', rule: 'Це прислівник (як? голосно), не іменник → laut.' },
+      { id: 'qr6', topic: 's-Laute', prompt: 'der Flu[?]', ua: 'річка', btnA: 'ss', btnB: 'ß', answer: 'ss', rule: 'Після короткого голосного u пишеться ss: der Fluss.' },
+      { id: 'qr7', topic: 's-Laute', prompt: 'grü[?]en', ua: 'вітати', btnA: 'ss', btnB: 'ß', answer: 'ß', rule: 'Після довгого ü пишеться ß: grüßen.' },
+      { id: 'qr8', topic: 'Getrennt- und Zusammenschreibung', prompt: 'Wir gehen heute Abend [?].', ua: 'Ми йдемо сьогодні ввечері гуляти.', btnA: 'spazierengehen', btnB: 'spazieren gehen', answer: 'spazieren gehen', rule: 'Два дієслова поруч зазвичай пишуться окремо: spazieren gehen.' }
+    ];
+
+    // Тип 6: Аудіо-міні-диктант (Web Speech API)
+    const DICTATION_WORDS = [
+      { id: 'd1', word: 'Bibliothek', ua: 'бібліотека', topic: 'Fremdwörter', rule: 'Зверни увагу: Bi-blio-thek (з двома b і th).' },
+      { id: 'd2', word: 'Rhythmus', ua: 'ритм', topic: 'Dehnung & Schärfung', rule: 'Грецьке походження: Rh- на початку, -th- усередині.' },
+      { id: 'd3', word: 'Maschine', ua: 'машина / прилад', topic: 'Fremdwörter', rule: 'Пишеться просто i, без e (Maschine).' },
+      { id: 'd4', word: 'Atmosphäre', ua: 'атмосфера', topic: 'Fremdwörter', rule: 'Через ph та ä: Atmosphäre.' },
+      { id: 'd5', word: 'behaupten', ua: 'стверджувати', topic: 'Синоніми', rule: 'Сильний синонім до sagen — behaupten.' },
+      { id: 'd6', word: 'hervorragend', ua: 'чудовий / відмінний', topic: 'Синоніми', rule: 'Складається з hervor + ragend.' }
+    ];
+
+    // Тип 7: Збери пару (Memory / Match)
+    const MATCH_PAIRS = [
+      { left: 'sagen', right: 'behaupten' },
+      { left: 'gut', right: 'hervorragend' },
+      { left: 'schlecht', right: 'mangelhaft' },
+      { left: 'wichtig', right: 'bedeutend' },
+      { left: 'gehen', right: 'eilen' },
+      { left: 'denken', right: 'überlegen' }
+    ];
+
+    const RANKS = [
+      { minXp: 0, name: 'Wort-Starter', icon: '🌱' },
+      { minXp: 150, name: 'Rechtschreib-Detektiv', icon: '🔍' },
+      { minXp: 350, name: 'Stil-Meister', icon: '✍️' },
+      { minXp: 700, name: 'Gymnasium-Profi', icon: '🎓' }
+    ];
+
+    /*************************************************************************
+     * 2. СТАН ДОДАТКА ТА localStorage
+     *************************************************************************/
+    const STORAGE_KEY = 'wortprofi_bw_state_v1';
+
+    function getDefaultState() {
+      return {
+        theme: 'dark',
+        accent: 'indigo',
+        sound: true,
+        streak: 3,
+        freezes: 1,
+        xp: 120,
+        crystals: 85,
+        reminderTime: '17:00',
+        includeLowPriority: false,
+        history: {
+          // yyyy-mm-dd: 'done' | 'freeze'
+        },
+        leitner: {
+          // itemId: { box: 1..3, nextDue: timestamp, label, type, ua }
+        },
+        topicStats: {
+          'Dehnung & Schärfung': { correct: 4, total: 6 },
+          's-Laute': { correct: 5, total: 6 },
+          'Fremdwörter': { correct: 3, total: 6 },
+          'Groß- und Kleinschreibung': { correct: 4, total: 5 },
+          'Getrennt- und Zusammenschreibung': { correct: 2, total: 3 },
+          'ä/e, äu/eu, f/v/ph': { correct: 3, total: 4 },
+          'Синоніми': { correct: 3, total: 5 },
+          'Redewendungen': { correct: 4, total: 5 }
+        },
+        customItems: [],
+        rewards: [
+          { id: 'r1', title: 'Вибір фільму на вечір', costXp: 150, streakReq: 7, claimed: false },
+          { id: 'r2', title: 'Смаколик або улюблене кафе', costXp: 300, streakReq: 14, claimed: false },
+          { id: 'r3', title: 'Бажана річ / поїздка на вихідні', costXp: 600, streakReq: 30, claimed: false }
+        ]
+      };
+    }
+
+    let state = loadState();
+
+    // Pre-fill last 3 days in calendar for visual demo if empty
+    if (Object.keys(state.history).length === 0) {
+      const today = new Date();
+      for (let i = 1; i <= 3; i++) {
+        const d = new Date(today);
+        d.setDate(today.getDate() - i);
+        state.history[formatDateKey(d)] = 'done';
+      }
+      saveState();
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return getDefaultState();
+        return { ...getDefaultState(), ...JSON.parse(raw) };
+      } catch (e) {
+        return getDefaultState();
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('localStorage save failed', e);
+      }
+    }
+
+    function formatDateKey(date) {
+      const y = date.getFullYear();
+      const m = String(date.getMonth() + 1).padStart(2, '0');
+      const d = String(date.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getCurrentRank() {
+      let current = RANKS[0];
+      for (const r of RANKS) {
+        if (state.xp >= r.minXp) current = r;
+      }
+      return current;
+    }
+
+    function getNextRank() {
+      for (const r of RANKS) {
+        if (state.xp < r.minXp) return r;
+      }
+      return null;
+    }
+
+    /*************************************************************************
+     * 3. ЗВУКОВИЙ ФІДБЕК (Tone.js) ТА ОЗВУЧКА (Web Speech API)
+     *************************************************************************/
+    let synth = null;
+    function ensureSynth() {
+      if (!synth && typeof Tone !== 'undefined') {
+        synth = new Tone.PolySynth(Tone.Synth, {
+          oscillator: { type: 'triangle' },
+          envelope: { attack: 0.01, decay: 0.12, sustain: 0.05, release: 0.25 }
+        }).toDestination();
+        synth.volume.value = -10;
+      }
+    }
+
+    function playSound(type) {
+      if (!state.sound) return;
+      try {
+        ensureSynth();
+        if (!synth) return;
+        if (Tone.context.state !== 'running') Tone.start();
+        if (type === 'correct') {
+          synth.triggerAttackRelease(['C5', 'E5', 'G5'], '16n');
+        } else if (type === 'wrong') {
+          synth.triggerAttackRelease(['E3', 'C3'], '8n');
+        } else if (type === 'click') {
+          synth.triggerAttackRelease('A4', '32n');
+        } else if (type === 'win') {
+          const now = Tone.now();
+          synth.triggerAttackRelease('C5', '16n', now);
+          synth.triggerAttackRelease('E5', '16n', now + 0.09);
+          synth.triggerAttackRelease('G5', '16n', now + 0.18);
+          synth.triggerAttackRelease('C6', '8n', now + 0.27);
+        }
+      } catch (e) { /* Ignore audio errors */ }
+    }
+
+    function speakGerman(text, rate = 1.0) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Озвучка не підтримується у цьому браузері', 'warn');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'de-DE';
+      utter.rate = rate;
+      window.speechSynthesis.speak(utter);
+    }
+
+    /*************************************************************************
+     * 4. UI ХЕЛПЕРИ: ТЕМА, АКСЕНТ, ТОСТИ, МОДАЛКИ
+     *************************************************************************/
+    function applyTheme() {
+      const html = document.documentElement;
+      if (state.theme === 'dark') {
+        html.classList.add('dark');
+        document.getElementById('themeIcon').textContent = '☀️';
+      } else {
+        html.classList.remove('dark');
+        document.getElementById('themeIcon').textContent = '🌙';
+      }
+      document.getElementById('soundIcon').textContent = state.sound ? '🔊' : '🔇';
+      document.body.classList.remove('accent-emerald', 'accent-rose', 'accent-amber');
+      if (state.accent && state.accent !== 'indigo') {
+        document.body.classList.add(`accent-${state.accent}`);
+      }
+    }
+
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState();
+      applyTheme();
+      playSound('click');
+    }
+
+    function toggleSound() {
+      state.sound = !state.sound;
+      saveState();
+      applyTheme();
+    }
+
+    function showToast(msg, type = 'info') {
+      const container = document.getElementById('toastContainer');
+      const el = document.createElement('div');
+      const bg = type === 'success' ? 'bg-emerald-600 text-white' :
+                 type === 'warn' ? 'bg-amber-500 text-slate-950' :
+                 type === 'error' ? 'bg-rose-600 text-white' :
+                 'bg-slate-800 text-white dark:bg-slate-100 dark:text-slate-900';
+      el.className = `${bg} px-4 py-2.5 rounded-2xl text-xs font-semibold shadow-xl text-center animate-in`;
+      el.textContent = msg;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s';
+        setTimeout(() => el.remove(), 250);
+      }, 2600);
+    }
+
+    let confirmCallback = null;
+    function openConfirm(title, message, okText, onOk) {
+      document.getElementById('confirmTitle').textContent = title;
+      document.getElementById('confirmMessage').textContent = message;
+      const okBtn = document.getElementById('confirmOkBtn');
+      okBtn.textContent = okText;
+      confirmCallback = onOk;
+      okBtn.onclick = () => {
+        closeConfirmDialog();
+        if (confirmCallback) confirmCallback();
+      };
+      const dlg = document.getElementById('confirmDialog');
+      dlg.classList.remove('hidden');
+      dlg.classList.add('flex');
+    }
+
+    function closeConfirmDialog() {
+      const dlg = document.getElementById('confirmDialog');
+      dlg.classList.add('hidden');
+      dlg.classList.remove('flex');
+    }
+
+    /*************************************************************************
+     * 5. НАВІГАЦІЯ ТА РЕНДЕР 4 ВКЛАДОК
+     *************************************************************************/
+    let activeTab = 'train';
+
+    function switchTab(tab) {
+      activeTab = tab;
+      document.querySelectorAll('.nav-btn').forEach(btn => {
+        const isActive = btn.dataset.tab === tab;
+        btn.classList.toggle('text-[var(--accent)]', isActive);
+        btn.classList.toggle('text-slate-400', !isActive);
+        btn.classList.toggle('dark:text-slate-500', !isActive);
+      });
+      renderCurrentTab();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function renderCurrentTab() {
+      const container = document.getElementById('mainContent');
+      if (activeTab === 'train') renderTrainTab(container);
+      else if (activeTab === 'arsenal') renderArsenalTab(container);
+      else if (activeTab === 'progress') renderProgressTab(container);
+      else if (activeTab === 'shop') renderShopTab(container);
+    }
+
+    /* ---------------- TAB 1: ТРЕНУВАННЯ ---------------- */
+    function renderTrainTab(container) {
+      const rank = getCurrentRank();
+      const nextRank = getNextRank();
+      const progressPct = nextRank
+        ? Math.min(100, Math.round(((state.xp - rank.minXp) / (nextRank.minXp - rank.minXp)) * 100))
+        : 100;
+      const doneToday = state.history[formatDateKey(new Date())] === 'done';
+      const leitnerCount = Object.keys(state.leitner).length;
+      const totalRechtWords = GAP_GROSS_KLEIN.length + GAP_DEHNUNG.length + GAP_SCHAERFUNG.length + GAP_SLAUTE.length + GAP_FREMDWOERTER.length + GAP_GETRENNT.length;
+
+      container.innerHTML = `
+        <!-- Status Card -->
+        <section class="rounded-3xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm animate-in">
+          <div class="grid grid-cols-3 gap-2 mb-4">
+            <div class="rounded-2xl bg-amber-500/10 border border-amber-500/20 p-2.5 text-center">
+              <div class="text-lg font-extrabold text-amber-500">🔥 ${state.streak}</div>
+              <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Серія днів</div>
+            </div>
+            <div class="rounded-2xl bg-sky-500/10 border border-sky-500/20 p-2.5 text-center">
+              <div class="text-lg font-extrabold text-sky-500">❄️ ${state.freezes}</div>
+              <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Заморозки</div>
+            </div>
+            <div class="rounded-2xl bg-emerald-500/10 border border-emerald-500/20 p-2.5 text-center">
+              <div class="text-lg font-extrabold text-emerald-500">💎 ${state.crystals}</div>
+              <div class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wide">Кристали</div>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between text-xs mb-1.5">
+            <span class="font-bold flex items-center gap-1.5">${rank.icon} ${rank.name}</span>
+            <span class="text-slate-500 dark:text-slate-400 tabular-nums">${state.xp} XP ${nextRank ? `/ ${nextRank.minXp}` : '(MAX)'}</span>
+          </div>
+          <div class="w-full h-2.5 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+            <div class="h-full bg-gradient-to-r from-indigo-500 via-purple-500 to-emerald-500 rounded-full transition-all duration-500" style="width: ${progressPct}%"></div>
+          </div>
+        </section>
+
+        <!-- Main Daily Session CTA (15 min + 5 min modes) -->
+        <section class="rounded-3xl p-5 bg-gradient-to-br from-indigo-600 to-emerald-600 text-white shadow-xl shadow-indigo-500/20 animate-in">
+          <div class="mb-3">
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-white/20 text-[11px] font-semibold mb-2">
+              ${doneToday ? '✅ Сьогодні вже виконано!' : '⏱ Повна програма: 28 завдань · 15 хв'}
+            </span>
+            <h2 class="text-xl font-extrabold leading-tight">Щоденне тренування</h2>
+            <p class="text-xs text-white/80 mt-1">1) Розминка (4) → 2) Rechtschreibung (10) → 3) Стиль (10) → 4) Челендж (4)</p>
+          </div>
+          <div class="grid grid-cols-1 gap-2">
+            <button onclick="startDailySession()" class="w-full py-3.5 rounded-2xl bg-white text-slate-900 font-extrabold text-sm shadow-md active:scale-[0.98] transition flex items-center justify-center gap-2">
+              <span>🚀 Повна сесія (15 хв · 28 завдань)</span>
+            </button>
+            <button onclick="startQuickSession()" class="w-full py-2.5 rounded-2xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs active:scale-[0.98] transition">
+              ⚡ Швидке тренування (5 хв · 10 завдань)
+            </button>
+          </div>
+        </section>
+
+        <!-- Dynamic Database Volume Pill -->
+        <section class="rounded-2xl px-4 py-3 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between text-xs animate-in">
+          <span class="font-bold text-slate-700 dark:text-slate-200">📦 Обсяг бази слів:</span>
+          <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            <b class="text-indigo-500">${totalRechtWords}</b> правопис · <b class="text-emerald-500">${REDEWENDUNGEN.length}</b> виразів · <b class="text-amber-500">${SYNONYMS.length}</b> синонімів
+          </span>
+        </section>
+
+        ${leitnerCount > 0 ? `
+        <button onclick="startLeitnerReview()" class="w-full rounded-2xl p-3.5 bg-amber-500/10 border border-amber-500/30 flex items-center justify-between text-left active:scale-[0.99] transition animate-in">
+          <div>
+            <div class="text-sm font-bold text-amber-600 dark:text-amber-400">🔁 Повторення помилок (${leitnerCount})</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Слова, де потрібна практика без підказок</div>
+          </div>
+          <span class="text-amber-500 font-bold text-lg">→</span>
+        </button>` : ''}
+
+        <!-- Individual Trainers -->
+        <section class="animate-in">
+          <h3 class="text-xs font-bold uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5 px-1">Окремі тренажери</h3>
+          <div class="grid grid-cols-2 gap-2.5">
+            ${trainerCard('gap', '🔤', 'Літера чи порожньо?', '180+ слів з ∅')}
+            ${trainerCard('fix', '🛠️', 'Виправ речення', 'Знайди помилку')}
+            ${trainerCard('synonym', '💡', 'Синоніми (Wort-Killer)', `${SYNONYMS.length} синонімів`)}
+            ${trainerCard('redewendung', '🗣️', 'Redewendungen', `${REDEWENDUNGEN.length} сталих виразів`)}
+            ${trainerCard('quick', '⚡', 'Детектив правил', 'das/dass, Groß/Klein')}
+            ${trainerCard('dictation', '🎧', 'Аудіо-диктант', 'Озвучка de-DE')}
+            <button onclick="startTrainer('match')" class="col-span-2 rounded-2xl p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between active:scale-[0.99] transition shadow-sm">
+              <div class="flex items-center gap-3">
+                <span class="text-2xl">🧩</span>
+                <div class="text-left">
+                  <div class="text-sm font-bold">Збери пару (Memory / Match)</div>
+                  <div class="text-[11px] text-slate-500 dark:text-slate-400">З’єднай прості слова із сильними синонімами</div>
+                </div>
+              </div>
+              <span class="text-[var(--accent)] font-bold">→</span>
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    function trainerCard(mode, icon, title, sub) {
+      return `
+        <button onclick="startTrainer('${mode}')" class="rounded-2xl p-3.5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-left flex flex-col gap-1.5 active:scale-[0.97] transition shadow-sm hover:border-[var(--accent)]">
+          <span class="text-2xl">${icon}</span>
+          <div class="text-sm font-bold leading-snug">${title}</div>
+          <div class="text-[11px] text-slate-500 dark:text-slate-400 leading-tight">${sub}</div>
+        </button>
+      `;
+    }
+
+    /* ---------------- TAB 2: ТРЕНЕР-АРСЕНАЛ ---------------- */
+    function renderArsenalTab(container) {
+      container.innerHTML = `
+        <div class="animate-in space-y-4">
+          <!-- Custom Word Form -->
+          <section class="rounded-3xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h2 class="text-sm font-bold mb-2">➕ Додати своє слово зі школи</h2>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3">Слово одразу потрапить у «Тренер-арсенал» та у твоє повторення.</p>
+            <div class="grid grid-cols-2 gap-2 mb-2">
+              <input id="customDe" type="text" placeholder="Німецькою (напр. trotzdem)" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none border border-transparent focus:border-[var(--accent)]" />
+              <input id="customUa" type="text" placeholder="Переклад UA" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none border border-transparent focus:border-[var(--accent)]" />
+            </div>
+            <button onclick="addCustomWord()" class="w-full py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-bold active:scale-[0.98] transition">Зберегти в арсенал</button>
+            ${state.customItems.length > 0 ? `
+              <div class="mt-3 pt-3 border-t border-slate-200 dark:border-slate-800 space-y-1.5">
+                ${state.customItems.map((it, idx) => `
+                  <div class="flex items-center justify-between text-xs bg-slate-100 dark:bg-slate-800/70 px-3 py-1.5 rounded-lg">
+                    <span><b>${it.de}</b> — ${it.ua}</span>
+                    <button onclick="removeCustomWord(${idx})" class="text-rose-500 font-bold px-1">×</button>
+                  </div>
+                `).join('')}
+              </div>
+            ` : ''}
+          </section>
+
+          <!-- Cheat Sheet: Wort-Killer -->
+          <section class="rounded-3xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h2 class="text-sm font-bold mb-2.5">💡 Нудне слово → Круті синоніми</h2>
+            <div class="space-y-2 text-xs">
+              ${[
+                ['sagen', 'behaupten, erwidern, betonen, bemerken'],
+                ['gehen', 'eilen, schlendern, stürmen, betreten'],
+                ['machen', 'durchführen, gestalten, erzeugen, erreichen'],
+                ['gut', 'hervorragend, ausgezeichnet, beeindruckend'],
+                ['schlecht', 'mangelhaft, unzureichend, enttäuschend'],
+                ['wichtig', 'bedeutend, wesentlich, entscheidend'],
+                ['denken', 'überlegen, vermuten, in Betracht ziehen']
+              ].map(([base, syns]) => `
+                <div class="flex items-center justify-between p-2 rounded-xl bg-slate-100 dark:bg-slate-800/70 gap-2">
+                  <span class="font-bold text-rose-500 line-through">${base}</span>
+                  <span class="text-right font-semibold text-emerald-600 dark:text-emerald-400">${syns}</span>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Cheat Sheet: Redewendungen -->
+          <section class="rounded-3xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h2 class="text-sm font-bold mb-2.5">🗣️ Redewendungen для творів</h2>
+            <div class="space-y-2">
+              ${REDEWENDUNGEN.map(rw => `
+                <div class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70">
+                  <div class="text-xs font-bold text-[var(--accent)]">${rw.answer}</div>
+                  <div class="text-[11px] text-slate-600 dark:text-slate-300 mt-0.5">${rw.meaningUa}</div>
+                  <div class="text-[10px] text-slate-400 italic">Дослівно: ${rw.literalUa}</div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Quick Rules -->
+          <section class="rounded-3xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-2 text-xs">
+            <h2 class="text-sm font-bold mb-1">📌 Короткі правила (Klassenarbeit)</h2>
+            <p class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70"><b>das vs. dass:</b> якщо можна замінити на <i>dieses / welches</i> — пиши <b>das</b>. Якщо це сполучник «що» — завжди <b>dass</b>.</p>
+            <p class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70"><b>s / ss / ß:</b> після короткої голосної — <b>ss</b> (<i>Fluss, Klasse</i>). Після довгої голосної або дифтонга — <b>ß</b> (<i>Straße, Maß, grüßen</i>).</p>
+            <p class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/70"><b>Substantivierung:</b> після <i>im, beim, zum, etwas, nichts, viel</i> слово стає іменником → з великої літери (<i>im Dunkeln, etwas Schönes</i>).</p>
+          </section>
+        </div>
+      `;
+    }
+
+    function addCustomWord() {
+      const de = document.getElementById('customDe').value.trim();
+      const ua = document.getElementById('customUa').value.trim();
+      if (!de || !ua) {
+        showToast('Заповни обидва поля!', 'warn');
+        return;
+      }
+      state.customItems.unshift({ de, ua });
+      state.leitner[`custom_${Date.now()}`] = { box: 1, label: de, ua, type: 'custom' };
+      saveState();
+      playSound('correct');
+      showToast('Слово додано в арсенал!', 'success');
+      renderCurrentTab();
+    }
+
+    function removeCustomWord(idx) {
+      state.customItems.splice(idx, 1);
+      saveState();
+      renderCurrentTab();
+    }
+
+    /* ---------------- TAB 3: ПРОГРЕС (Батьківський куточок) ---------------- */
+    function renderProgressTab(container) {
+      const today = new Date();
+      const year = today.getFullYear();
+      const month = today.getMonth();
+      const monthName = today.toLocaleString('uk-UA', { month: 'long', year: 'numeric' });
+      const daysInMonth = new Date(year, month + 1, 0).getDate();
+      const firstDayWeek = (new Date(year, month, 1).getDay() + 6) % 7;
+
+      let calendarCells = '';
+      for (let i = 0; i < firstDayWeek; i++) calendarCells += `<div></div>`;
+      for (let d = 1; d <= daysInMonth; d++) {
+        const key = formatDateKey(new Date(year, month, d));
+        const status = state.history[key];
+        const isToday = d === today.getDate();
+        let cls = 'bg-slate-200/70 dark:bg-slate-800 text-slate-500';
+        if (status === 'done') cls = 'bg-emerald-500 text-white font-bold shadow-sm';
+        else if (status === 'freeze') cls = 'bg-sky-500 text-white font-bold';
+        calendarCells += `<div class="h-8 rounded-lg flex items-center justify-center text-xs ${cls} ${isToday ? 'ring-2 ring-[var(--accent)] ring-offset-1 dark:ring-offset-slate-900' : ''}">${d}</div>`;
+      }
+
+      const topicsSorted = Object.entries(state.topicStats)
+        .map(([name, s]) => ({ name, pct: s.total ? Math.round((s.correct / s.total) * 100) : 0, total: s.total }))
+        .sort((a, b) => a.pct - b.pct);
+
+      const dbCounts = [
+        { label: 'Groß- und Kleinschreibung', count: GAP_GROSS_KLEIN.length },
+        { label: 'Dehnung (Dehnungs-h, ie, aa/ee/oo)', count: GAP_DEHNUNG.length },
+        { label: 'Schärfung (Doppelkonsonanten, ck/tz)', count: GAP_SCHAERFUNG.length },
+        { label: 's-Laute (das/dass, s/ss/ß)', count: GAP_SLAUTE.length },
+        { label: 'Fremdwörter (7–8 клас)', count: GAP_FREMDWOERTER.length },
+        { label: 'Getrennt- und Zusammenschreibung', count: GAP_GETRENNT.length },
+        { label: 'Ähnlich klingende Laute (опція)', count: GAP_LOW_PRIORITY.length },
+        { label: 'Redewendungen (сталі вирази)', count: REDEWENDUNGEN.length },
+        { label: 'Синоніми «Wort-Killer»', count: SYNONYMS.length }
+      ];
+
+      container.innerHTML = `
+        <div class="animate-in space-y-4">
+          <!-- Calendar -->
+          <section class="rounded-3xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-3">
+              <h2 class="text-sm font-bold capitalize">📅 ${monthName}</h2>
+              <div class="flex items-center gap-2 text-[10px] text-slate-500">
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-emerald-500 inline-block"></i>виконано</span>
+                <span class="flex items-center gap-1"><i class="w-2.5 h-2.5 rounded bg-sky-500 inline-block"></i>заморозка</span>
+              </div>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5 text-center text-[10px] font-semibold text-slate-400 mb-1.5">
+              <div>Пн</div><div>Вт</div><div>Ср</div><div>Чт</div><div>Пт</div><div>Сб</div><div>Нд</div>
+            </div>
+            <div class="grid grid-cols-7 gap-1.5">${calendarCells}</div>
+          </section>
+
+          <!-- Real Dynamic Database Stats -->
+          <section class="rounded-3xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h2 class="text-sm font-bold mb-2">📦 Обсяг бази слів (динамічний підрахунок)</h2>
+            <div class="space-y-1.5 text-xs">
+              ${dbCounts.map(row => `
+                <div class="flex items-center justify-between px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/70">
+                  <span class="text-slate-600 dark:text-slate-300">${row.label}</span>
+                  <span class="font-extrabold text-[var(--accent)] tabular-nums">${row.count}</span>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Topic Stats (Parents view) -->
+          <section class="rounded-3xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800">
+            <h2 class="text-sm font-bold mb-1">📊 Точність за темами (для батьків)</h2>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-3">Зверху — теми, які потребують найбільше уваги.</p>
+            <div class="space-y-2.5">
+              ${topicsSorted.map(t => `
+                <div>
+                  <div class="flex justify-between text-xs mb-1">
+                    <span class="font-medium">${t.name}</span>
+                    <span class="font-bold tabular-nums ${t.pct < 60 ? 'text-rose-500' : t.pct < 80 ? 'text-amber-500' : 'text-emerald-500'}">${t.pct}%</span>
+                  </div>
+                  <div class="w-full h-2 bg-slate-200 dark:bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full rounded-full ${t.pct < 60 ? 'bg-rose-500' : t.pct < 80 ? 'bg-amber-500' : 'bg-emerald-500'}" style="width: ${t.pct}%"></div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </section>
+
+          <!-- Settings & Reminders -->
+          <section class="rounded-3xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+            <h2 class="text-sm font-bold">⚙️ Налаштування та нагадування</h2>
+
+            <div class="flex items-center justify-between gap-3">
+              <div>
+                <div class="text-xs font-semibold">Час щоденного нагадування</div>
+                <div class="text-[10px] text-slate-500">Працює через сповіщення Android Chrome</div>
+              </div>
+              <input type="time" value="${state.reminderTime}" onchange="updateReminderTime(this.value)"
+                class="px-2.5 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold outline-none border border-slate-300 dark:border-slate-700" />
+            </div>
+
+            <button onclick="sendTestNotification()" class="w-full py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold hover:opacity-85 active:scale-[0.98] transition">
+              🔔 Перевірити нагадування (Notification API)
+            </button>
+
+            <label class="flex items-center justify-between pt-2 border-t border-slate-200 dark:border-slate-800 cursor-pointer">
+              <div>
+                <div class="text-xs font-semibold">Контрольні слова ä/e, äu/eu, f/v/ph, d/t, g/k, b/p</div>
+                <div class="text-[10px] text-slate-500">Вимкнено за замовчуванням (низький пріоритет)</div>
+              </div>
+              <input type="checkbox" ${state.includeLowPriority ? 'checked' : ''} onchange="toggleLowPriority(this.checked)"
+                class="w-5 h-5 accent-indigo-500 rounded" />
+            </label>
+          </section>
+        </div>
+      `;
+    }
+
+    function updateReminderTime(val) {
+      state.reminderTime = val;
+      saveState();
+      showToast(`Час нагадування збережено: ${val}`, 'success');
+    }
+
+    function toggleLowPriority(checked) {
+      state.includeLowPriority = checked;
+      saveState();
+      showToast(checked ? 'Контрольні слова увімкнено' : 'Контрольні слова вимкнено');
+    }
+
+    function sendTestNotification() {
+      if (!('Notification' in window)) {
+        showToast('Цей браузер не підтримує Notification API', 'warn');
+        return;
+      }
+      Notification.requestPermission().then(perm => {
+        if (perm === 'granted') {
+          new Notification('WortProfi BW 🔥', {
+            body: `Твої 15 хвилин німецької чекають! Врятуй серію (${state.streak} дн.).`
+          });
+          showToast('Нагадування надіслано!', 'success');
+        } else {
+          showToast('Дозвіл на сповіщення не надано', 'warn');
+        }
+      });
+    }
+
+    /* ---------------- TAB 4: МАГАЗИН НАГОРОД (WISH-SHOP) ---------------- */
+    function renderShopTab(container) {
+      container.innerHTML = `
+        <div class="animate-in space-y-4">
+          <div class="rounded-3xl p-4 bg-gradient-to-r from-indigo-600/20 to-emerald-600/20 border border-indigo-500/30 flex items-center justify-between">
+            <div>
+              <div class="text-xs text-slate-500 dark:text-slate-400">Твій баланс</div>
+              <div class="text-2xl font-extrabold">💎 ${state.crystals} <span class="text-xs font-semibold text-slate-500">кристалів</span></div>
+            </div>
+            <div class="text-right">
+              <div class="text-xs text-slate-500 dark:text-slate-400">Серія днів</div>
+              <div class="text-xl font-extrabold text-amber-500">🔥 ${state.streak}</div>
+            </div>
+          </div>
+
+          <!-- Virtual Rewards -->
+          <section class="rounded-3xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+            <h2 class="text-sm font-bold">✨ Віртуальні бонуси</h2>
+            <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/70">
+              <div>
+                <div class="text-xs font-bold">❄️ Заморозка серії (Streak Freeze)</div>
+                <div class="text-[11px] text-slate-500">Захищає серію, якщо пропустила 1 день</div>
+              </div>
+              <button onclick="buyFreeze()" class="px-3 py-2 rounded-xl bg-sky-500 text-white text-xs font-bold active:scale-95 transition">
+                💎 50
+              </button>
+            </div>
+
+            <div>
+              <div class="text-xs font-semibold mb-2">Акцентний колір додатку</div>
+              <div class="flex gap-2.5">
+                ${[
+                  { id: 'indigo', cls: 'bg-indigo-500', label: 'Indigo' },
+                  { id: 'emerald', cls: 'bg-emerald-500', label: 'Emerald' },
+                  { id: 'rose', cls: 'bg-rose-500', label: 'Rose' },
+                  { id: 'amber', cls: 'bg-amber-500', label: 'Amber' }
+                ].map(c => `
+                  <button onclick="setAccent('${c.id}')" class="flex-1 py-2 rounded-xl border ${state.accent === c.id ? 'border-slate-900 dark:border-white scale-105' : 'border-transparent'} ${c.cls} text-white text-[11px] font-bold transition">
+                    ${c.label}
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </section>
+
+          <!-- Real Rewards (Wish-Shop) -->
+          <section class="rounded-3xl p-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 space-y-3">
+            <h2 class="text-sm font-bold">🎁 Реальні нагороди (Wish-Shop)</h2>
+            <div class="space-y-2">
+              ${state.rewards.map((r, i) => {
+                const canClaim = state.xp >= r.costXp || state.streak >= r.streakReq;
+                return `
+                  <div class="p-3 rounded-2xl bg-slate-100 dark:bg-slate-800/70 flex items-center justify-between gap-2 ${r.claimed ? 'opacity-60' : ''}">
+                    <div>
+                      <div class="text-xs font-bold ${r.claimed ? 'line-through' : ''}">${r.title}</div>
+                      <div class="text-[10px] text-slate-500 mt-0.5">${r.streakReq} днів серії або ${r.costXp} XP</div>
+                    </div>
+                    ${r.claimed
+                      ? `<span class="text-xs font-bold text-emerald-500">✅ Отримано</span>`
+                      : `<button onclick="claimReward(${i})" class="px-3 py-1.5 rounded-xl text-xs font-bold transition ${canClaim ? 'bg-emerald-500 text-white active:scale-95' : 'bg-slate-300 dark:bg-slate-700 text-slate-500'}">Отримати</button>`
+                    }
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <!-- Add Custom Reward -->
+            <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+              <div class="text-xs font-semibold">Додати власну нагороду з батьками</div>
+              <input id="newRewardTitle" type="text" placeholder="Наприклад: похід у кіно" class="w-full px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none" />
+              <div class="grid grid-cols-2 gap-2">
+                <input id="newRewardDays" type="number" placeholder="Днів серії (напр. 10)" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs outline-none" />
+                <button onclick="addCustomReward()" class="py-2 rounded-xl bg-[var(--accent)] text-white text-xs font-bold active:scale-95 transition">Додати</button>
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function buyFreeze() {
+      if (state.crystals < 50) {
+        showToast('Недостатньо кристалів (потрібно 50 💎)', 'warn');
+        return;
+      }
+      state.crystals -= 50;
+      state.freezes += 1;
+      saveState();
+      playSound('win');
+      showToast('Заморозку серії придбано! ❄️', 'success');
+      renderCurrentTab();
+    }
+
+    function setAccent(accent) {
+      state.accent = accent;
+      saveState();
+      applyTheme();
+      playSound('click');
+      renderCurrentTab();
+    }
+
+    function claimReward(idx) {
+      const r = state.rewards[idx];
+      if (state.xp < r.costXp && state.streak < r.streakReq) {
+        showToast(`Ще потрібно досягти ${r.streakReq} днів або ${r.costXp} XP`, 'warn');
+        return;
+      }
+      r.claimed = true;
+      saveState();
+      playSound('win');
+      showToast('Ура! Покажи це батькам 🎉', 'success');
+      renderCurrentTab();
+    }
+
+    function addCustomReward() {
+      const title = document.getElementById('newRewardTitle').value.trim();
+      const days = parseInt(document.getElementById('newRewardDays').value, 10) || 7;
+      if (!title) {
+        showToast('Введи назву нагороди', 'warn');
+        return;
+      }
+      state.rewards.push({ id: `r_${Date.now()}`, title, streakReq: days, costXp: days * 20, claimed: false });
+      saveState();
+      playSound('correct');
+      showToast('Нагороду додано!', 'success');
+      renderCurrentTab();
+    }
+
+    /*************************************************************************
+     * 6. РУШІЙ ЩОДЕННОЇ СЕСІЇ ТА ВСІХ 7 ТРЕНАЖЕРІВ
+     *************************************************************************/
+    let sessionQueue = [];
+    let sessionIndex = 0;
+    let sessionCorrect = 0;
+    let sessionHintsUsed = 0;
+    let timerInterval = null;
+    let secondsLeft = 15 * 60;
+    let currentHintLevel = 0;
+
+    function shuffle(arr) {
+      const a = [...arr];
+      for (let i = a.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [a[i], a[j]] = [a[j], a[i]];
+      }
+      return a;
+    }
+
+    function getFilteredGapWords() {
+      return state.includeLowPriority ? GAP_WORDS : GAP_WORDS.filter(w => !w.lowPriority);
+    }
+
+    function startDailySession() {
+      playSound('click');
+      // 1) Розминка (2 хв — 4 завдання)
+      const phase1 = shuffle(QUICK_RULES).slice(0, 4).map(data => ({ type: 'quick', stage: '1/4 · Розминка', data }));
+      // 2) Rechtschreibung (5 хв — 10 завдань)
+      const phase2 = [
+        ...shuffle(getFilteredGapWords()).slice(0, 7).map(data => ({ type: 'gap', stage: '2/4 · Rechtschreibung', data })),
+        ...shuffle(SENTENCE_FIXES).slice(0, 3).map(data => ({ type: 'fix', stage: '2/4 · Rechtschreibung', data }))
+      ];
+      // 3) Синоніми та Redewendungen (6 хв — 10 завдань)
+      const phase3 = [
+        ...shuffle(SYNONYMS).slice(0, 4).map(data => ({ type: 'synonym', stage: '3/4 · Синоніми & Стиль', data })),
+        ...shuffle(REDEWENDUNGEN).slice(0, 5).map(data => ({ type: 'redewendung', stage: '3/4 · Redewendungen', data })),
+        { type: 'match', stage: '3/4 · Збери пару', data: MATCH_PAIRS }
+      ];
+      // 4) Фінальний челендж (2 хв — 4 завдання)
+      const phase4 = [
+        ...shuffle(DICTATION_WORDS).slice(0, 2).map(data => ({ type: 'dictation', stage: '4/4 · Фінальний челендж', data })),
+        ...shuffle(REDEWENDUNGEN).slice(0, 1).map(data => ({ type: 'redewendung', stage: '4/4 · Фінальний челендж', data })),
+        ...shuffle(getFilteredGapWords()).slice(0, 1).map(data => ({ type: 'gap', stage: '4/4 · Фінальний челендж', data }))
+      ];
+      launchSession([...phase1, ...phase2, ...phase3, ...phase4], 15 * 60);
+    }
+
+    function startQuickSession() {
+      playSound('click');
+      const items = [
+        ...shuffle(QUICK_RULES).slice(0, 2).map(data => ({ type: 'quick', stage: 'Розминка (5 хв)', data })),
+        ...shuffle(getFilteredGapWords()).slice(0, 4).map(data => ({ type: 'gap', stage: 'Rechtschreibung', data })),
+        ...shuffle(SYNONYMS).slice(0, 2).map(data => ({ type: 'synonym', stage: 'Синоніми', data })),
+        ...shuffle(REDEWENDUNGEN).slice(0, 2).map(data => ({ type: 'redewendung', stage: 'Redewendungen', data }))
+      ];
+      launchSession(items, 5 * 60);
+    }
+
+    function startTrainer(mode) {
+      playSound('click');
+      if (mode === 'gap') {
+        launchSession(shuffle(getFilteredGapWords()).slice(0, 6).map(data => ({ type: 'gap', stage: 'Літера чи порожньо?', data })));
+      } else if (mode === 'fix') {
+        launchSession(shuffle(SENTENCE_FIXES).slice(0, 5).map(data => ({ type: 'fix', stage: 'Виправ помилку', data })));
+      } else if (mode === 'synonym') {
+        launchSession(shuffle(SYNONYMS).slice(0, 5).map(data => ({ type: 'synonym', stage: 'Синоніми (Wort-Killer)', data })));
+      } else if (mode === 'redewendung') {
+        launchSession(shuffle(REDEWENDUNGEN).slice(0, 5).map(data => ({ type: 'redewendung', stage: 'Redewendungen', data })));
+      } else if (mode === 'quick') {
+        launchSession(shuffle(QUICK_RULES).slice(0, 6).map(data => ({ type: 'quick', stage: 'Детектив правил', data })));
+      } else if (mode === 'dictation') {
+        launchSession(shuffle(DICTATION_WORDS).slice(0, 5).map(data => ({ type: 'dictation', stage: 'Аудіо-диктант', data })));
+      } else if (mode === 'match') {
+        launchSession([{ type: 'match', stage: 'Збери пару (60 сек)', data: MATCH_PAIRS }]);
+      }
+    }
+
+    function startLeitnerReview() {
+      playSound('click');
+      const gaps = shuffle(getFilteredGapWords()).slice(0, 3).map(data => ({ type: 'gap', stage: 'Повторення помилок', data }));
+      const syns = shuffle(SYNONYMS).slice(0, 2).map(data => ({ type: 'synonym', stage: 'Повторення без підказок', data }));
+      launchSession([...gaps, ...syns]);
+    }
+
+    function launchSession(items, durationSeconds = 15 * 60) {
+      sessionQueue = items;
+      sessionIndex = 0;
+      sessionCorrect = 0;
+      sessionHintsUsed = 0;
+      secondsLeft = durationSeconds;
+      const modal = document.getElementById('sessionModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      startTimer();
+      renderExercise();
+    }
+
+    function startTimer() {
+      clearInterval(timerInterval);
+      updateTimerLabel();
+      timerInterval = setInterval(() => {
+        if (secondsLeft > 0) {
+          secondsLeft--;
+          updateTimerLabel();
+        }
+      }, 1000);
+    }
+
+    function updateTimerLabel() {
+      const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
+      const s = String(secondsLeft % 60).padStart(2, '0');
+      document.getElementById('sessionTimer').textContent = `${m}:${s}`;
+    }
+
+    function confirmCloseSession() {
+      openConfirm('Вийти із тренування?', 'Прогрес цієї сесії не збережеться.', 'Вийти', () => {
+        closeSession();
+      });
+    }
+
+    function closeSession() {
+      clearInterval(timerInterval);
+      const modal = document.getElementById('sessionModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      renderCurrentTab();
+    }
+
+    function recordStat(topic, isCorrect, id, label, ua, usedHint = false) {
+      if (topic && state.topicStats[topic]) {
+        state.topicStats[topic].total += 1;
+        if (isCorrect) state.topicStats[topic].correct += 1;
+      }
+      if (!isCorrect || usedHint) {
+        state.leitner[id] = { box: 1, label: label || id, ua: ua || '', nextDue: Date.now() + 86400000 };
+      } else if (state.leitner[id]) {
+        delete state.leitner[id];
+      }
+      saveState();
+    }
+
+    function renderExercise() {
+      const feedback = document.getElementById('feedbackDrawer');
+      feedback.classList.add('hidden');
+      feedback.innerHTML = '';
+      currentHintLevel = 0;
+
+      if (sessionIndex >= sessionQueue.length) {
+        finishSession();
+        return;
+      }
+
+      const item = sessionQueue[sessionIndex];
+      document.getElementById('sessionStageLabel').textContent = item.stage;
+      document.getElementById('sessionCounter').textContent = `${sessionIndex + 1}/${sessionQueue.length}`;
+      const pct = Math.round((sessionIndex / sessionQueue.length) * 100);
+      document.getElementById('sessionProgressBar').style.width = `${pct}%`;
+
+      const body = document.getElementById('sessionBody');
+      if (item.type === 'gap') renderGapExercise(body, item.data);
+      else if (item.type === 'fix') renderFixExercise(body, item.data);
+      else if (item.type === 'synonym') renderSynonymExercise(body, item.data);
+      else if (item.type === 'redewendung') renderRedewendungExercise(body, item.data);
+      else if (item.type === 'quick') renderQuickExercise(body, item.data);
+      else if (item.type === 'dictation') renderDictationExercise(body, item.data);
+      else if (item.type === 'match') renderMatchExercise(body, item.data);
+    }
+
+    function showFeedback(isCorrect, title, ruleText, extraNote = '') {
+      const drawer = document.getElementById('feedbackDrawer');
+      drawer.classList.remove('hidden');
+      drawer.className = `border-t max-w-lg w-full mx-auto px-4 py-4 animate-in ${
+        isCorrect
+          ? 'bg-emerald-50 dark:bg-emerald-950/60 border-emerald-200 dark:border-emerald-800'
+          : 'bg-rose-50 dark:bg-rose-950/60 border-rose-200 dark:border-rose-800'
+      }`;
+      drawer.innerHTML = `
+        <div class="flex items-start gap-2.5 mb-3">
+          <span class="text-xl">${isCorrect ? '✅' : '💡'}</span>
+          <div>
+            <div class="text-sm font-extrabold ${isCorrect ? 'text-emerald-700 dark:text-emerald-400' : 'text-rose-700 dark:text-rose-400'}">${title}</div>
+            <p class="text-xs text-slate-700 dark:text-slate-300 mt-0.5 leading-relaxed">${ruleText}</p>
+            ${extraNote ? `<p class="text-[11px] font-semibold text-amber-600 dark:text-amber-400 mt-1">${extraNote}</p>` : ''}
+          </div>
+        </div>
+        <button onclick="nextExercise()" class="w-full py-3 rounded-2xl ${isCorrect ? 'bg-emerald-600' : 'bg-rose-600'} text-white font-bold text-sm active:scale-[0.98] transition">
+          Далі →
+        </button>
+      `;
+    }
+
+    function nextExercise() {
+      sessionIndex++;
+      renderExercise();
+    }
+
+    /* 1. Літера чи порожньо? */
+    function renderGapExercise(body, data) {
+      const highlighted = data.display.replace('[?]', `<span class="inline-block px-2 py-0.5 mx-0.5 rounded-lg bg-[var(--accent-soft)] text-[var(--accent)] border border-[var(--accent)] font-extrabold">[ ? ]</span>`);
+      body.innerHTML = `
+        <div class="animate-in flex-1 flex flex-col justify-center">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Встав літеру або натисни «Порожньо»</span>
+          <div class="rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center shadow-sm mb-5">
+            <div class="text-3xl font-extrabold tracking-tight mb-2">${highlighted}</div>
+            <div class="text-sm text-slate-500 dark:text-slate-400">🇺🇦 ${data.ua}</div>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5">
+            ${shuffle(data.options).map(opt => `
+              <button onclick="checkGapAnswer('${opt}')" class="gap-opt-btn py-3.5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 font-bold text-base active:scale-[0.98] transition hover:border-[var(--accent)]">
+                ${opt === EMPTY_TOKEN ? `<span class="text-slate-500 dark:text-slate-300">[ ${opt} ]</span>` : opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkGapAnswer(chosen) {
+      const data = sessionQueue[sessionIndex].data;
+      document.querySelectorAll('.gap-opt-btn').forEach(b => b.disabled = true);
+      const isCorrect = chosen === data.answer;
+      if (isCorrect) { sessionCorrect++; playSound('correct'); }
+      else { playSound('wrong'); }
+      recordStat(data.topic, isCorrect, data.id, data.full, data.ua);
+      showFeedback(
+        isCorrect,
+        isCorrect ? `Правильно! ${data.full}` : `Правильна відповідь: ${data.full} (${data.answer})`,
+        data.rule
+      );
+    }
+
+    /* 2. Виправ помилку в реченні */
+    function renderFixExercise(body, data) {
+      const wrongTarget = data.targetDisplay || data.wrongWord;
+      const wordsHtml = data.sentence.split(' ').map(w => {
+        const clean = w.replace(/[.,?!]/g, '');
+        const isTarget = clean === wrongTarget;
+        return `<button onclick="selectWrongWord(${isTarget})" class="px-1.5 py-0.5 rounded-lg border-b-2 ${isTarget ? 'border-amber-400/70' : 'border-transparent'} hover:bg-[var(--accent-soft)] transition font-semibold">${w}</button>`;
+      }).join(' ');
+
+      body.innerHTML = `
+        <div class="animate-in flex-1 flex flex-col justify-center">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Знайди помилку та обери виправлення</span>
+          <div class="rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-4">
+            <div class="text-lg leading-relaxed mb-3 flex flex-wrap gap-1">${wordsHtml}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">🇺🇦 ${data.ua}</div>
+          </div>
+          <div id="fixHint" class="text-xs text-center text-slate-500 mb-3">Обери правильний варіант замість <b class="text-rose-500">${data.wrongWord}</b>:</div>
+          <div class="grid grid-cols-1 gap-2.5">
+            ${shuffle(data.options).map(opt => `
+              <button onclick="checkFixAnswer('${opt}')" class="fix-opt-btn py-3.5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 font-bold text-sm active:scale-[0.98] transition hover:border-[var(--accent)]">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function selectWrongWord(isTarget) {
+      playSound('click');
+      if (isTarget) showToast('Так! Тепер обери правильний варіант нижче 👇', 'success');
+    }
+
+    function checkFixAnswer(chosen) {
+      const data = sessionQueue[sessionIndex].data;
+      document.querySelectorAll('.fix-opt-btn').forEach(b => b.disabled = true);
+      const isCorrect = chosen === data.answer;
+      if (isCorrect) { sessionCorrect++; playSound('correct'); }
+      else { playSound('wrong'); }
+      recordStat(data.topic, isCorrect, data.id, data.answer, data.ua);
+      showFeedback(
+        isCorrect,
+        isCorrect ? `Чудово! Правильно: ${data.answer}` : `Правильний варіант: ${data.answer}`,
+        data.rule
+      );
+    }
+
+    /* 3. Синоніми з 3 рівнями підказок */
+    function renderSynonymExercise(body, data) {
+      body.innerHTML = `
+        <div class="animate-in flex-1 flex flex-col justify-center">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Заміни «нудне» слово</span>
+            <span class="px-2 py-0.5 rounded-full bg-rose-500/15 text-rose-500 text-xs font-bold line-through">${data.base} (${data.baseUa})</span>
+          </div>
+          <div class="rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-4">
+            <div class="text-base font-semibold leading-relaxed mb-2">${data.contextDe.replace('___', '<span class="text-[var(--accent)] font-extrabold">________</span>')}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">🇺🇦 ${data.contextUa}</div>
+          </div>
+
+          <input id="synInput" type="text" autocomplete="off" placeholder="Впиши сильний синонім німецькою..."
+            class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 focus:border-[var(--accent)] outline-none font-semibold text-sm mb-3" />
+
+          <div id="hintBox" class="space-y-1.5 mb-3"></div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button onclick="revealHint()" id="hintBtn" class="py-3 rounded-2xl bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-bold text-xs active:scale-95 transition">
+              💡 Підказка (0/3)
+            </button>
+            <button onclick="checkSynonymAnswer()" class="py-3 rounded-2xl bg-[var(--accent)] text-white font-bold text-sm active:scale-95 transition">
+              Перевірити
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function revealHint() {
+      const data = sessionQueue[sessionIndex].data;
+      if (currentHintLevel >= 3) return;
+      const hintText = data.hints[currentHintLevel];
+      currentHintLevel++;
+      sessionHintsUsed++;
+      playSound('click');
+      const box = document.getElementById('hintBox');
+      const div = document.createElement('div');
+      div.className = 'px-3 py-2 rounded-xl bg-amber-500/10 border border-amber-500/20 text-xs text-amber-700 dark:text-amber-300 animate-in';
+      div.textContent = hintText;
+      box.appendChild(div);
+      document.getElementById('hintBtn').textContent = currentHintLevel < 3 ? `💡 Підказка (${currentHintLevel}/3)` : 'Усі підказки відкрито';
+    }
+
+    function checkSynonymAnswer() {
+      const data = sessionQueue[sessionIndex].data;
+      const val = document.getElementById('synInput').value.trim().toLowerCase();
+      const isCorrect = data.accept.map(a => a.toLowerCase()).includes(val);
+      const usedHint = currentHintLevel > 0;
+      if (isCorrect) { sessionCorrect++; playSound('correct'); }
+      else { playSound('wrong'); }
+      recordStat(data.topic, isCorrect, data.id, data.answer, data.baseUa, usedHint);
+      showFeedback(
+        isCorrect,
+        isCorrect ? `Супер! "${data.answer}"` : `Рекомендований синонім: "${data.answer}"`,
+        data.rule,
+        usedHint && isCorrect ? '📌 Ти використала підказку — ми залишили це слово у черзі повторення без підказок.' : ''
+      );
+    }
+
+    /* 4. Redewendungen у контексті */
+    function renderRedewendungExercise(body, data) {
+      body.innerHTML = `
+        <div class="animate-in flex-1 flex flex-col justify-center">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Обери влучний Redewendung</span>
+          <div class="rounded-3xl p-5 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm mb-4">
+            <div class="text-sm font-bold mb-1.5">🇺🇦 ${data.situationUa}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400 italic">${data.situationDe}</div>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5">
+            ${shuffle(data.options).map(opt => `
+              <button onclick="checkRedewendung('${opt}')" class="rw-opt-btn py-3.5 px-4 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 font-bold text-sm text-left active:scale-[0.98] transition hover:border-[var(--accent)]">
+                ${opt}
+              </button>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function checkRedewendung(chosen) {
+      const data = sessionQueue[sessionIndex].data;
+      document.querySelectorAll('.rw-opt-btn').forEach(b => b.disabled = true);
+      const isCorrect = chosen === data.answer;
+      if (isCorrect) { sessionCorrect++; playSound('correct'); }
+      else { playSound('wrong'); }
+      recordStat(data.topic, isCorrect, data.id, data.answer, data.meaningUa);
+      showFeedback(
+        isCorrect,
+        isCorrect ? `Влучно! ${data.answer}` : `Правильний вираз: ${data.answer}`,
+        `Дослівно: ${data.literalUa}. Реальне значення: ${data.meaningUa}.`
+      );
+    }
+
+    /* 5. Детектив правил */
+    function renderQuickExercise(body, data) {
+      body.innerHTML = `
+        <div class="animate-in flex-1 flex flex-col justify-center">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Швидкий вибір правила</span>
+          <div class="rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center shadow-sm mb-5">
+            <div class="text-xl font-extrabold mb-2">${data.prompt.replace('[?]', '<span class="text-[var(--accent)]">[ ? ]</span>')}</div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">🇺🇦 ${data.ua}</div>
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <button onclick="checkQuick('${data.btnA}')" class="qr-btn py-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 font-extrabold text-base active:scale-95 transition hover:border-[var(--accent)]">${data.btnA}</button>
+            <button onclick="checkQuick('${data.btnB}')" class="qr-btn py-5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 font-extrabold text-base active:scale-95 transition hover:border-[var(--accent)]">${data.btnB}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function checkQuick(chosen) {
+      const data = sessionQueue[sessionIndex].data;
+      document.querySelectorAll('.qr-btn').forEach(b => b.disabled = true);
+      const isCorrect = chosen === data.answer;
+      if (isCorrect) { sessionCorrect++; playSound('correct'); }
+      else { playSound('wrong'); }
+      recordStat(data.topic, isCorrect, data.id, data.prompt, data.ua);
+      showFeedback(isCorrect, isCorrect ? 'Правильно!' : `Потрібно: ${data.answer}`, data.rule);
+    }
+
+    /* 6. Аудіо-міні-диктант */
+    function renderDictationExercise(body, data) {
+      body.innerHTML = `
+        <div class="animate-in flex-1 flex flex-col justify-center">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Аудіо-міні-диктант</span>
+          <div class="rounded-3xl p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-center shadow-sm mb-4">
+            <div class="flex justify-center gap-3 mb-3">
+              <button onclick="speakGerman('${data.word}', 1.0)" class="px-5 py-3 rounded-2xl bg-[var(--accent)] text-white font-bold text-sm active:scale-95 transition">🔊 Прослухати</button>
+              <button onclick="speakGerman('${data.word}', 0.65)" class="px-4 py-3 rounded-2xl bg-slate-200 dark:bg-slate-800 font-bold text-sm active:scale-95 transition">🐢 0.7x</button>
+            </div>
+            <div class="text-xs text-slate-500 dark:text-slate-400">🇺🇦 Підказка: ${data.ua}</div>
+          </div>
+          <input id="dictInput" type="text" autocomplete="off" placeholder="Напиши почуте слово..."
+            class="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 focus:border-[var(--accent)] outline-none font-bold text-center text-base mb-3" />
+          <button onclick="checkDictation()" class="w-full py-3.5 rounded-2xl bg-[var(--accent)] text-white font-bold text-sm active:scale-95 transition">Перевірити</button>
+        </div>
+      `;
+    }
+
+    function checkDictation() {
+      const data = sessionQueue[sessionIndex].data;
+      const val = document.getElementById('dictInput').value.trim();
+      const isCorrect = val.toLowerCase() === data.word.toLowerCase();
+      if (isCorrect) { sessionCorrect++; playSound('correct'); }
+      else { playSound('wrong'); }
+      recordStat(data.topic, isCorrect, data.id, data.word, data.ua);
+      showFeedback(
+        isCorrect,
+        isCorrect ? `Бездоганно! ${data.word}` : `Правильне написання: ${data.word}`,
+        data.rule
+      );
+    }
+
+    /* 7. Збери пару (Memory / Match) */
+    let selectedLeft = null;
+    let matchedCount = 0;
+    function renderMatchExercise(body, pairs) {
+      selectedLeft = null;
+      matchedCount = 0;
+      const lefts = shuffle(pairs.map(p => p.left));
+      const rights = shuffle(pairs.map(p => p.right));
+      body.innerHTML = `
+        <div class="animate-in flex-1 flex flex-col justify-center">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-3 text-center">З’єднай просте слово із сильним синонімом</span>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="space-y-2.5">
+              ${lefts.map(w => `<button data-side="left" data-val="${w}" onclick="pickMatch(this)" class="match-btn w-full py-3.5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 font-bold text-sm transition">${w}</button>`).join('')}
+            </div>
+            <div class="space-y-2.5">
+              ${rights.map(w => `<button data-side="right" data-val="${w}" onclick="pickMatch(this)" class="match-btn w-full py-3.5 rounded-2xl bg-white dark:bg-slate-900 border-2 border-slate-200 dark:border-slate-800 font-bold text-sm transition">${w}</button>`).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function pickMatch(btn) {
+      if (btn.disabled) return;
+      const side = btn.dataset.side;
+      const val = btn.dataset.val;
+      if (side === 'left') {
+        document.querySelectorAll('.match-btn[data-side="left"]').forEach(b => b.classList.remove('border-[var(--accent)]', 'bg-[var(--accent-soft)]'));
+        selectedLeft = { btn, val };
+        btn.classList.add('border-[var(--accent)]', 'bg-[var(--accent-soft)]');
+        playSound('click');
+      } else if (selectedLeft) {
+        const pair = MATCH_PAIRS.find(p => p.left === selectedLeft.val && p.right === val);
+        if (pair) {
+          playSound('correct');
+          selectedLeft.btn.disabled = true;
+          btn.disabled = true;
+          selectedLeft.btn.className = 'match-btn w-full py-3.5 rounded-2xl bg-emerald-500/15 border-2 border-emerald-500 text-emerald-600 dark:text-emerald-400 font-bold text-sm opacity-60';
+          btn.className = 'match-btn w-full py-3.5 rounded-2xl bg-emerald-500/15 border-2 border-emerald-500 text-emerald-600 dark:text-emerald-400 font-bold text-sm opacity-60';
+          selectedLeft = null;
+          matchedCount++;
+          if (matchedCount === MATCH_PAIRS.length) {
+            sessionCorrect++;
+            showFeedback(true, 'Усі пари зібрано! 🎉', 'Чудова робота зі словниковим запасом.');
+          }
+        } else {
+          playSound('wrong');
+          btn.classList.add('animate-shake', 'border-rose-500');
+          setTimeout(() => btn.classList.remove('animate-shake', 'border-rose-500'), 350);
+        }
+      }
+    }
+
+    function finishSession() {
+      clearInterval(timerInterval);
+      playSound('win');
+      const gainedXp = Math.max(15, sessionCorrect * 10);
+      const gainedCrystals = Math.max(10, sessionCorrect * 5);
+      state.xp += gainedXp;
+      state.crystals += gainedCrystals;
+
+      const todayKey = formatDateKey(new Date());
+      if (state.history[todayKey] !== 'done') {
+        state.history[todayKey] = 'done';
+        state.streak += 1;
+        if (state.streak % 7 === 0) state.freezes += 1;
+      }
+      saveState();
+
+      document.getElementById('sessionProgressBar').style.width = '100%';
+      document.getElementById('feedbackDrawer').classList.add('hidden');
+      document.getElementById('sessionBody').innerHTML = `
+        <div class="flex-1 flex flex-col items-center justify-center text-center animate-pop">
+          <div class="text-6xl mb-4">🎉</div>
+          <h2 class="text-2xl font-extrabold mb-1">Сесію завершено!</h2>
+          <p class="text-sm text-slate-500 dark:text-slate-400 mb-6">Ти чудово попрацювала сьогодні.</p>
+          <div class="grid grid-cols-3 gap-3 w-full mb-6">
+            <div class="rounded-2xl p-3 bg-emerald-500/10 border border-emerald-500/20">
+              <div class="text-lg font-extrabold text-emerald-500">+${gainedXp}</div>
+              <div class="text-[10px] font-semibold text-slate-500">XP</div>
+            </div>
+            <div class="rounded-2xl p-3 bg-indigo-500/10 border border-indigo-500/20">
+              <div class="text-lg font-extrabold text-indigo-500">+${gainedCrystals}</div>
+              <div class="text-[10px] font-semibold text-slate-500">Кристалів</div>
+            </div>
+            <div class="rounded-2xl p-3 bg-amber-500/10 border border-amber-500/20">
+              <div class="text-lg font-extrabold text-amber-500">🔥 ${state.streak}</div>
+              <div class="text-[10px] font-semibold text-slate-500">Серія</div>
+            </div>
+          </div>
+          <button onclick="closeSession()" class="w-full py-3.5 rounded-2xl bg-[var(--accent)] text-white font-extrabold text-sm active:scale-95 transition">
+            Повернутися на головну
+          </button>
+        </div>
+      `;
+    }
+
+    /*************************************************************************
+     * 7. ІНІЦІАЛІЗАЦІЯ
+     *************************************************************************/
+    window.addEventListener('DOMContentLoaded', () => {
+      applyTheme();
+      switchTab('train');
+    });
+  </script>
+</body>
+</html>
