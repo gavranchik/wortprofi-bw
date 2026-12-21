@@ -8,6 +8,9 @@
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="WortProfi BW" />
   <title>WortProfi BW — Тренажер німецької (8 клас)</title>
+  <!-- Вбудована векторна іконка додатка (Favicon + Android/iOS Home Screen) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236d28d9'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='url(%23bg)'/%3E%3Cpath d='M24 44c0-4 3-7 7-7h22c4 0 7 3 7 7v38c-5-3-11-4-17-4H28c-2 0-4-2-4-4V44z' fill='%23ffffff' fill-opacity='0.95'/%3E%3Cpath d='M96 44c0-4-3-7-7-7H67c-4 0-7 3-7 7v38c5-3 11-4 17-4h15c2 0 4-2 4-4V44z' fill='%23e2e8f0'/%3E%3Crect x='39' y='34' width='8' height='26' rx='3' fill='url(%23gold)'/%3E%3Ccircle cx='78' cy='26' r='9' fill='%23f59e0b'/%3E%3Ccircle cx='78' cy='26' r='6' fill='%23000000'/%3E%3Cpath d='M72.2 26h11.6a6 6 0 0 1-11.6 0z' fill='%23dc2626'/%3E%3Cpath d='M73.5 28.5h9a6 6 0 0 1-9 0z' fill='%23facc15'/%3E%3Cpath d='M84 48l11-18 6 4-11 18-7 3z' fill='%2393c5fd' stroke='%231e3a8a' stroke-width='1.5'/%3E%3Ctext x='60' y='103' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='18' fill='%23ffffff'%3EWortProfi%3C/text%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 120 120'%3E%3Cdefs%3E%3ClinearGradient id='bg' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%236d28d9'/%3E%3Cstop offset='100%25' stop-color='%231d4ed8'/%3E%3C/linearGradient%3E%3ClinearGradient id='gold' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23fbbf24'/%3E%3Cstop offset='100%25' stop-color='%23d97706'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='120' height='120' rx='28' fill='url(%23bg)'/%3E%3Cpath d='M24 44c0-4 3-7 7-7h22c4 0 7 3 7 7v38c-5-3-11-4-17-4H28c-2 0-4-2-4-4V44z' fill='%23ffffff' fill-opacity='0.95'/%3E%3Cpath d='M96 44c0-4-3-7-7-7H67c-4 0-7 3-7 7v38c5-3 11-4 17-4h15c2 0 4-2 4-4V44z' fill='%23e2e8f0'/%3E%3Crect x='39' y='34' width='8' height='26' rx='3' fill='url(%23gold)'/%3E%3Ccircle cx='78' cy='26' r='9' fill='%23f59e0b'/%3E%3Ccircle cx='78' cy='26' r='6' fill='%23000000'/%3E%3Cpath d='M72.2 26h11.6a6 6 0 0 1-11.6 0z' fill='%23dc2626'/%3E%3Cpath d='M73.5 28.5h9a6 6 0 0 1-9 0z' fill='%23facc15'/%3E%3Cpath d='M84 48l11-18 6 4-11 18-7 3z' fill='%2393c5fd' stroke='%231e3a8a' stroke-width='1.5'/%3E%3Ctext x='60' y='103' text-anchor='middle' font-family='Arial,sans-serif' font-weight='800' font-size='18' fill='%23ffffff'%3EWortProfi%3C/text%3E%3C/svg%3E" />
   <!-- Tailwind CSS -->
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Inter -->
@@ -103,8 +106,23 @@
     <!-- Top Header -->
     <header class="sticky top-0 z-30 px-4 pt-4 pb-3 bg-slate-50/85 dark:bg-slate-950/85 glass-card border-b border-slate-200/70 dark:border-slate-800/70 flex items-center justify-between">
       <div class="flex items-center gap-2.5">
-        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-500 to-emerald-500 flex items-center justify-center text-white font-extrabold text-sm shadow-lg shadow-indigo-500/20">
-          WP
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-violet-600 to-blue-600 flex items-center justify-center shadow-lg shadow-indigo-500/25 overflow-hidden shrink-0">
+          <svg class="w-9 h-9" viewBox="0 0 120 120" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="hdrGold" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#fbbf24"/>
+                <stop offset="100%" stop-color="#d97706"/>
+              </linearGradient>
+            </defs>
+            <path d="M22 44c0-4 3-7 7-7h23c4 0 8 3 8 7v40c-6-3-12-4-18-4H26c-2 0-4-2-4-4V44z" fill="#ffffff" fill-opacity="0.95"/>
+            <path d="M98 44c0-4-3-7-7-7H68c-4 0-8 3-8 7v40c6-3 12-4 18-4h16c2 0 4-2 4-4V44z" fill="#e2e8f0"/>
+            <rect x="38" y="33" width="9" height="28" rx="3" fill="url(#hdrGold)"/>
+            <circle cx="79" cy="26" r="10" fill="#f59e0b"/>
+            <circle cx="79" cy="26" r="6.5" fill="#000000"/>
+            <path d="M72.7 26h12.6a6.5 6.5 0 0 1-12.6 0z" fill="#dc2626"/>
+            <path d="M74 28.8h10a6.5 6.5 0 0 1-10 0z" fill="#facc15"/>
+            <path d="M84 50l11-18 6 4-11 18-7 3z" fill="#93c5fd" stroke="#1e3a8a" stroke-width="1.5"/>
+          </svg>
         </div>
         <div>
           <h1 class="text-base font-bold tracking-tight leading-none">WortProfi <span class="text-[var(--accent)]">BW</span></h1>
@@ -113,6 +131,12 @@
       </div>
 
       <div class="flex items-center gap-2">
+        <!-- Profile Switcher -->
+        <button id="profileBtn" onclick="openProfileModal()" title="Змінити профіль"
+          class="px-2.5 h-9 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 flex items-center gap-1.5 text-xs font-bold text-slate-700 dark:text-slate-200 hover:opacity-80 active:scale-95 transition">
+          <span id="headerProfileAvatar">👤</span>
+          <span id="headerProfileName" class="max-w-[72px] truncate">Учень</span>
+        </button>
         <!-- Sound Toggle -->
         <button id="soundToggleBtn" onclick="toggleSound()" title="Звукові ефекти"
           class="w-9 h-9 rounded-xl bg-slate-200/70 dark:bg-slate-800/80 flex items-center justify-center text-slate-600 dark:text-slate-300 hover:opacity-80 active:scale-95 transition">
@@ -199,89 +223,306 @@
     </div>
   </div>
 
+  <!-- Profile Manager Modal -->
+  <div id="profileModal" class="fixed inset-0 z-[60] bg-black/60 backdrop-blur-sm hidden items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl p-5 max-w-sm w-full shadow-2xl animate-pop space-y-4">
+      <div class="flex items-center justify-between">
+        <h3 class="text-base font-extrabold">👥 Профілі користувачів</h3>
+        <button onclick="closeProfileModal()" class="w-8 h-8 rounded-xl bg-slate-200/80 dark:bg-slate-800 flex items-center justify-center text-sm font-bold">✕</button>
+      </div>
+      <div id="profileList" class="space-y-2 max-h-60 overflow-y-auto no-scrollbar"></div>
+      <div class="pt-3 border-t border-slate-200 dark:border-slate-800 space-y-2">
+        <div class="text-xs font-bold text-slate-500 dark:text-slate-400">➕ Створити новий профіль</div>
+        <div class="flex gap-2">
+          <input id="newProfileName" type="text" placeholder="Ім’я (напр. Анна)" class="flex-1 px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-semibold outline-none border border-transparent focus:border-[var(--accent)]" />
+          <select id="newProfileGrade" class="px-2.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-xs font-bold outline-none">
+            <option value="4">4 кл.</option>
+            <option value="6">6 кл.</option>
+            <option value="8" selected>8 кл.</option>
+          </select>
+        </div>
+        <button onclick="createProfile()" class="w-full py-2.5 rounded-xl bg-[var(--accent)] text-white text-xs font-extrabold active:scale-95 transition">Додати профіль</button>
+      </div>
+    </div>
+  </div>
+
   <script>
     /*************************************************************************
-     * 1. ПОВНА БАЗА КОНТЕНТУ ДЛЯ 4, 6 ТА 8 КЛАСІВ (BW)
-     *    Для КОЖНОГО класу окремо:
-     *    - 6 правил Rechtschreibung × 30 унікальних слів = 180 основних слів
-     *    - Контроль ähnlich klingende Laute (опція) = 20 слів
-     *    - Redewendungen (сталі вирази) = 50 унікальних виразів
-     *    - Синоніми «Wort-Killer» (15 базових × 4 синоніми) = 60 синонімів
+     * 1. БАЗОВІ КОНСТАНТИ, РАНГИ ТА ХЕЛПЕРИ ДАНИХ
      *************************************************************************/
-
     const EMPTY_TOKEN = '∅ Порожньо';
 
     const GRADE_META = {
-      4: { label: '4. Klasse', short: '4 клас', badge: '4. Klasse · Grundschule BW' },
-      6: { label: '6. Klasse', short: '6 клас', badge: '6. Klasse · BW' },
-      8: { label: '8. Klasse', short: '8 клас', badge: '8. Klasse · Gymnasium BW' }
+      4: { short: '4 клас', badge: '4. Klasse · Grundschule BW' },
+      6: { short: '6 клас', badge: '6. Klasse · Gymnasium BW' },
+      8: { short: '8 клас', badge: '8. Klasse · Gymnasium BW' }
     };
 
-    /* ======================== 8. KLASSE (GYMNASIUM BW) ======================== */
     const RANKS = [
       { name: 'Wort-Starter', icon: '🌱', minXp: 0 },
       { name: 'Rechtschreib-Detektiv', icon: '🔍', minXp: 150 },
-      { name: 'Stil-Meister', icon: '✍️', minXp: 350 },
-      { name: 'Aufsatz-Profi', icon: '🏆', minXp: 650 },
-      { name: 'Gymnasium-Champion', icon: '👑', minXp: 1000 }
+      { name: 'Stil-Entdecker', icon: '🧭', minXp: 400 },
+      { name: 'Aufsatz-Architekt', icon: '🏛️', minXp: 800 },
+      { name: 'Stil-Meister', icon: '✨', minXp: 1400 },
+      { name: 'Gymnasium-Profi', icon: '👑', minXp: 2200 }
     ];
 
-    const SYNONYM_GROUPS = [
-      { base: 'sagen', baseUa: 'казати', items: [{ word: 'behaupten', ua: 'стверджувати', hint: 'Er konnte dies sicher ___ .' }, { word: 'erwidern', ua: 'відповідати / заперечувати', hint: 'Sie wollte ruhig ___ .' }, { word: 'betonen', ua: 'наголошувати', hint: 'Der Lehrer will diesen Punkt ___ .' }, { word: 'erwähnen', ua: 'згадувати', hint: 'Man muss das kurz ___ .' }] },
-      { base: 'gehen', baseUa: 'йти', items: [{ word: 'eilen', ua: 'поспішати', hint: 'Sie musste zum Bahnhof ___ .' }, { word: 'schlendern', ua: 'прогулюватися повільно', hint: 'Wir ___ durch die Altstadt.' }, { word: 'stürmen', ua: 'мчати / вриватися', hint: 'Er konnte ins Zimmer ___ .' }, { word: 'betreten', ua: 'входити', hint: 'Sie darf den Saal ___ .' }] },
-      { base: 'machen', baseUa: 'робити', items: [{ word: 'durchführen', ua: 'проводити', hint: 'Wir müssen ein Experiment ___ .' }, { word: 'gestalten', ua: 'оформлювати / творити', hint: 'Er will das Plakat kreativ ___ .' }, { word: 'erzeugen', ua: 'створювати / генерувати', hint: 'Windräder können Strom ___ .' }, { word: 'bewirken', ua: 'спричиняти / досягати', hint: 'Das kann viel Gutes ___ .' }] },
-      { base: 'gut', baseUa: 'добрий', items: [{ word: 'hervorragend', ua: 'видатний / чудовий', hint: 'Eine ___ Leistung im Aufsatz!' }, { word: 'ausgezeichnet', ua: 'відмінний', hint: 'Ein ___ Ergebnis.' }, { word: 'beeindruckend', ua: 'вражаючий', hint: 'Eine ___ Rede.' }, { word: 'überzeugend', ua: 'переконливий', hint: 'Ein ___ Argument.' }] },
-      { base: 'schlecht', baseUa: 'поганий', items: [{ word: 'mangelhaft', ua: 'недостатній / поганий', hint: 'Eine ___ Vorbereitung.' }, { word: 'enttäuschend', ua: 'розчаровуючий', hint: 'Ein ___ Ende des Films.' }, { word: 'unzureichend', ua: 'недостатній', hint: 'Eine ___ Begründung.' }, { word: 'nachteilig', ua: 'невигідний', hint: 'Eine ___ Folge.' }] },
-      { base: 'groß', baseUa: 'великий', items: [{ word: 'enorm', ua: 'величезний', hint: 'Ein ___ Fortschritt.' }, { word: 'beträchtlich', ua: 'значний', hint: 'Ein ___ Unterschied.' }, { word: 'gewaltig', ua: 'могутній', hint: 'Eine ___ Aufgabe.' }, { word: 'riesig', ua: 'гігантський', hint: 'Ein ___ Erfolg.' }] },
-      { base: 'klein', baseUa: 'малий', items: [{ word: 'gering', ua: 'незначний', hint: 'Ein ___ Risiko.' }, { word: 'minimal', ua: 'мінімальний', hint: 'Ein ___ Aufwand.' }, { word: 'winzig', ua: 'крихітний', hint: 'Ein ___ Detail.' }, { word: 'knapp', ua: 'стислий / обмежений', hint: 'Eine ___ Antwort.' }] },
-      { base: 'schön', baseUa: 'гарний', items: [{ word: 'malerisch', ua: 'мальовничий', hint: 'Ein ___ Dorf im Schwarzwald.' }, { word: 'reizvoll', ua: 'привабливий', hint: 'Eine ___ Landschaft.' }, { word: 'ästhetisch', ua: 'естетичний', hint: 'Ein ___ Design.' }, { word: 'herrlich', ua: 'прекрасний', hint: 'Ein ___ Ausblick.' }] },
-      { base: 'wichtig', baseUa: 'важливий', items: [{ word: 'bedeutend', ua: 'значущий', hint: 'Ein ___ Ereignis.' }, { word: 'wesentlich', ua: 'суттєвий', hint: 'Ein ___ Unterschied.' }, { word: 'entscheidend', ua: 'вирішальний', hint: 'Die ___ Szene.' }, { word: 'zentral', ua: 'ключовий', hint: 'Ein ___ Thema.' }] },
-      { base: 'denken', baseUa: 'думати', items: [{ word: 'vermuten', ua: 'припускати', hint: 'Ich ___ , dass es stimmt.' }, { word: 'überlegen', ua: 'обмірковувати', hint: 'Man sollte gut ___ .' }, { word: 'erwägen', ua: 'зважувати', hint: 'Er will eine Lösung ___ .' }, { word: 'beurteilen', ua: 'оцінювати', hint: 'Sie kann die Lage ___ .' }] },
-      { base: 'sehen', baseUa: 'бачити', items: [{ word: 'beobachten', ua: 'спостерігати', hint: 'Wir ___ das Verhalten.' }, { word: 'erkennen', ua: 'розпізнавати', hint: 'Man kann das Motiv ___ .' }, { word: 'wahrnehmen', ua: 'сприймати', hint: 'Er konnte die Gefahr ___ .' }, { word: 'entdecken', ua: 'відкривати', hint: 'Sie will die Wahrheit ___ .' }] },
-      { base: 'anfangen', baseUa: 'починати', items: [{ word: 'beginnen', ua: 'розпочинати', hint: 'Das Kapitel wird ___ .' }, { word: 'einleiten', ua: 'відкривати / вводити', hint: 'Er will das Gespräch ___ .' }, { word: 'starten', ua: 'стартувати', hint: 'Das Projekt kann ___ .' }, { word: 'aufnehmen', ua: 'братися за', hint: 'Sie will die Arbeit ___ .' }] },
-      { base: 'aufhören', baseUa: 'припиняти', items: [{ word: 'beenden', ua: 'завершувати', hint: 'Wir müssen den Streit ___ .' }, { word: 'einstellen', ua: 'призупиняти', hint: 'Die Suche wurde ___ .' }, { word: 'abbrechen', ua: 'переривати', hint: 'Er musste die Reise ___ .' }, { word: 'unterlassen', ua: 'утримуватися від', hint: 'Bitte den Lärm ___ .' }] },
-      { base: 'schnell', baseUa: 'швидко', items: [{ word: 'rasch', ua: 'оперативний', hint: 'Eine ___ Entscheidung.' }, { word: 'zügig', ua: 'жвавий / темповий', hint: 'Wir arbeiten ___ .' }, { word: 'unverzüglich', ua: 'негайний', hint: 'Er half ___ .' }, { word: 'eilig', ua: 'поспішний', hint: 'Ein ___ Brief.' }] },
-      { base: 'bekommen', baseUa: 'отримувати', items: [{ word: 'erhalten', ua: 'одержувати', hint: 'Sie wird eine Antwort ___ .' }, { word: 'erlangen', ua: 'здобувати', hint: 'Er will Wissen ___ .' }, { word: 'gewinnen', ua: 'здобувати / вигравати', hint: 'Sie konnte Vertrauen ___ .' }, { word: 'empfangen', ua: 'приймати', hint: 'Wir ___ Gäste.' }] }
-    ];
-
-    // Автоматично генеруємо плаский масив SYNONYMS8 із 3 рівнями підказок
-    const SYNONYMS = [];
-    SYNONYM_GROUPS.forEach((group, gIdx) => {
-      group.items.forEach((item, iIdx) => {
-        const w = item.word;
-        const mask = w[0] + ' ' + '_ '.repeat(w.length - 1).trim();
-        SYNONYMS.push({
-          id: `syn_${gIdx}_${iIdx}`,
-          topic: 'Синоніми',
-          base: group.base,
-          baseUa: group.baseUa,
-          contextDe: item.hint,
-          contextUa: `Заміни «${group.base}» на слово зі значенням «${item.ua}».`,
-          answer: w,
-          accept: [w],
-          hints: [
-            `Рівень 1 (UA-відтінок): «${item.ua}»`,
-            `Рівень 2 (Маска): ${mask} (${w.length} літер)`,
-            `Рівень 3 (Приклад): ${item.hint.replace('___', w)}`
-          ],
-          rule: `Синонім «${w}» (${item.ua}) звучить у творі набагато виразніше, ніж просте «${group.base}».`
-        });
-      });
-    });
-
-    /* ======================== ДОПОМІЖНІ ГЕНЕРАТОРИ ДЛЯ 4 ТА 6 КЛАСІВ ======================== */
-    function buildGapList(prefix, topic, rows, lowPriority = false) {
+    function buildGapList(prefix, topic, rows, isLowPriority = false) {
       return rows.map((r, i) => ({
         id: `${prefix}_${i + 1}`,
         topic,
-        lowPriority,
         display: r[0],
         full: r[1],
         ua: r[2],
         answer: r[3],
         options: r[4],
-        rule: r[5]
+        rule: r[5],
+        isLowPriority
       }));
+    }
+
+    /*************************************************************************
+     * 2. СТАН ДОДАТКА ТА localStorage (ІЗОЛЬОВАНІ ПРОФІЛІ + СТАТИСТИКА)
+     *************************************************************************/
+    const LEGACY_STORAGE_KEY = 'wortprofi_bw_state_v2';
+    const PROFILES_META_KEY = 'wortprofi_bw_profiles_v1';
+    const PROFILE_AVATARS = ['🦊', '🐼', '🦁', '🐸', '🦋', '🚀', '🌟', '🎧'];
+
+    function getUserStorageKey(userId) {
+      return `wortprofi_bw_user_${userId}`;
+    }
+
+    function loadProfilesMeta() {
+      try {
+        const raw = localStorage.getItem(PROFILES_META_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (parsed && Array.isArray(parsed.users) && parsed.users.length > 0) return parsed;
+        }
+      } catch (e) {}
+      return null;
+    }
+
+    function saveProfilesMeta() {
+      try {
+        localStorage.setItem(PROFILES_META_KEY, JSON.stringify(profilesMeta));
+      } catch (e) {}
+    }
+
+    function initProfilesMeta() {
+      let meta = loadProfilesMeta();
+      if (!meta) {
+        const defaultId = 'u_default';
+        meta = {
+          activeId: defaultId,
+          users: [{ id: defaultId, name: 'Учень 1', avatar: '🦊', grade: 8 }]
+        };
+        // Міграція старого прогресу (якщо вже був) в перший профіль
+        try {
+          const legacy = localStorage.getItem(LEGACY_STORAGE_KEY);
+          if (legacy) {
+            localStorage.setItem(getUserStorageKey(defaultId), legacy);
+          }
+        } catch (e) {}
+        try {
+          localStorage.setItem(PROFILES_META_KEY, JSON.stringify(meta));
+        } catch (e) {}
+      }
+      return meta;
+    }
+
+    let profilesMeta = initProfilesMeta();
+
+    function getActiveProfile() {
+      return profilesMeta.users.find(u => u.id === profilesMeta.activeId) || profilesMeta.users[0];
+    }
+
+    function defaultTopicStats() {
+      return {
+        'Dehnung': { correct: 0, total: 0 },
+        'Schärfung': { correct: 0, total: 0 },
+        's-Laute': { correct: 0, total: 0 },
+        'Fremdwörter': { correct: 0, total: 0 },
+        'Groß- und Kleinschreibung': { correct: 0, total: 0 },
+        'Getrennt- und Zusammenschreibung': { correct: 0, total: 0 },
+        'ä/e, äu/eu, f/v/ph': { correct: 0, total: 0 },
+        'Синоніми': { correct: 0, total: 0 },
+        'Redewendungen': { correct: 0, total: 0 }
+      };
+    }
+
+    function getDefaultState(grade = 8) {
+      return {
+        grade,
+        theme: 'dark',
+        accent: 'indigo',
+        sound: true,
+        streak: 0,
+        freezes: 1,
+        xp: 0,
+        crystals: 50,
+        reminderTime: '17:00',
+        includeLowPriority: false,
+        history: {},
+        leitnerByGrade: { 4: {}, 6: {}, 8: {} },
+        topicStatsByGrade: {
+          4: defaultTopicStats(),
+          6: defaultTopicStats(),
+          8: defaultTopicStats()
+        },
+        customItems: [],
+        rewards: [
+          { id: 'r1', title: 'Вибір фільму на вечір', costXp: 150, streakReq: 7, claimed: false },
+          { id: 'r2', title: 'Смаколик або улюблене кафе', costXp: 300, streakReq: 14, claimed: false },
+          { id: 'r3', title: 'Бажана річ / поїздка на вихідні', costXp: 600, streakReq: 30, claimed: false }
+        ]
+      };
+    }
+
+    let state = loadState();
+    function getGradeLeitner() {
+      if (!state.leitnerByGrade) state.leitnerByGrade = { 4: {}, 6: {}, 8: {} };
+      if (!state.leitnerByGrade[state.grade]) state.leitnerByGrade[state.grade] = {};
+      return state.leitnerByGrade[state.grade];
+    }
+    function getGradeTopicStats() {
+      if (!state.topicStatsByGrade) state.topicStatsByGrade = { 4: defaultTopicStats(), 6: defaultTopicStats(), 8: defaultTopicStats() };
+      if (!state.topicStatsByGrade[state.grade]) state.topicStatsByGrade[state.grade] = defaultTopicStats();
+      return state.topicStatsByGrade[state.grade];
+    }
+
+    function setGrade(g) {
+      state.grade = g;
+      const profile = getActiveProfile();
+      if (profile) {
+        profile.grade = g;
+        saveProfilesMeta();
+      }
+      saveState();
+      applyTheme();
+      playSound('click');
+      showToast(`Обрано ${GRADE_META[g].badge}`, 'success');
+      renderCurrentTab();
+    }
+
+    function loadState(userId = profilesMeta.activeId) {
+      const profile = profilesMeta.users.find(u => u.id === userId) || profilesMeta.users[0];
+      const baseGrade = profile ? profile.grade : 8;
+      try {
+        const raw = localStorage.getItem(getUserStorageKey(userId));
+        if (!raw) return getDefaultState(baseGrade);
+        return { ...getDefaultState(baseGrade), ...JSON.parse(raw) };
+      } catch (e) {
+        return getDefaultState(baseGrade);
+      }
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(getUserStorageKey(profilesMeta.activeId), JSON.stringify(state));
+      } catch (e) {
+        console.warn('localStorage save failed', e);
+      }
+    }
+
+    function switchProfile(userId) {
+      if (userId === profilesMeta.activeId) {
+        closeProfileModal();
+        return;
+      }
+      saveState();
+      profilesMeta.activeId = userId;
+      saveProfilesMeta();
+      state = loadState(userId);
+      applyTheme();
+      closeProfileModal();
+      playSound('click');
+      showToast(`Перемкнуто на профіль: ${getActiveProfile().name}`, 'success');
+      renderCurrentTab();
+    }
+
+    function createProfile() {
+      const nameInput = document.getElementById('newProfileName');
+      const gradeSelect = document.getElementById('newProfileGrade');
+      const name = (nameInput.value || '').trim();
+      const grade = Number(gradeSelect.value) || 8;
+      if (!name) {
+        showToast('Введи ім’я користувача', 'warn');
+        return;
+      }
+      const id = `u_${Date.now()}`;
+      const avatar = PROFILE_AVATARS[profilesMeta.users.length % PROFILE_AVATARS.length];
+      profilesMeta.users.push({ id, name, avatar, grade });
+      saveProfilesMeta();
+      localStorage.setItem(getUserStorageKey(id), JSON.stringify(getDefaultState(grade)));
+      nameInput.value = '';
+      switchProfile(id);
+    }
+
+    function deleteProfile(userId) {
+      if (profilesMeta.users.length <= 1) {
+        showToast('Має залишитися хоча б один профіль', 'warn');
+        return;
+      }
+      const target = profilesMeta.users.find(u => u.id === userId);
+      openConfirm(
+        'Видалити профіль?',
+        `Увесь прогрес користувача «${target ? target.name : ''}» буде видалено назавжди.`,
+        'Видалити',
+        () => {
+          profilesMeta.users = profilesMeta.users.filter(u => u.id !== userId);
+          localStorage.removeItem(getUserStorageKey(userId));
+          if (profilesMeta.activeId === userId) {
+            profilesMeta.activeId = profilesMeta.users[0].id;
+            state = loadState(profilesMeta.activeId);
+          }
+          saveProfilesMeta();
+          applyTheme();
+          renderProfileList();
+          renderCurrentTab();
+          showToast('Профіль видалено');
+        }
+      );
+    }
+
+    function openProfileModal() {
+      renderProfileList();
+      const modal = document.getElementById('profileModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeProfileModal() {
+      const modal = document.getElementById('profileModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function renderProfileList() {
+      const list = document.getElementById('profileList');
+      if (!list) return;
+      list.innerHTML = profilesMeta.users.map(u => {
+        const isActive = u.id === profilesMeta.activeId;
+        const uState = isActive ? state : loadState(u.id);
+        return `
+          <div class="p-3 rounded-2xl border flex items-center justify-between gap-2 ${
+            isActive
+              ? 'bg-[var(--accent-soft)] border-[var(--accent)]'
+              : 'bg-slate-100 dark:bg-slate-800/70 border-transparent'
+          }">
+            <button onclick="switchProfile('${u.id}')" class="flex-1 flex items-center gap-2.5 text-left">
+              <span class="text-2xl">${u.avatar}</span>
+              <div>
+                <div class="text-xs font-extrabold">${u.name} ${isActive ? '<span class="text-[10px] text-[var(--accent)]">(активний)</span>' : ''}</div>
+                <div class="text-[10px] text-slate-500 dark:text-slate-400">${GRADE_META[uState.grade || u.grade].short} · ${uState.xp} XP · 🔥 ${uState.streak}</div>
+              </div>
+            </button>
+            ${profilesMeta.users.length > 1
+              ? `<button onclick="deleteProfile('${u.id}')" title="Видалити профіль" class="w-8 h-8 rounded-xl text-rose-500 hover:bg-rose-500/10 text-sm font-bold">🗑</button>`
+              : ''}
+          </div>
+        `;
+      }).join('');
     }
 
     function buildSynonymsList(prefix, groups) {
@@ -588,13 +829,13 @@
       { base: 'klein', baseUa: 'малий', items: [{ word: 'winzig', ua: 'крихітний', hint: 'Eine ___ Ameise kriecht dort.' }, { word: 'kurz', ua: 'короткий', hint: 'Eine ___ Pause.' }, { word: 'niedlich', ua: 'милий', hint: 'Das Kätzchen ist ___ .' }, { word: 'jung', ua: 'молодий', hint: 'Ein ___ Hund spielt.' }] },
       { base: 'schön', baseUa: 'гарний', items: [{ word: 'hübsch', ua: 'симпатичний', hint: 'Ein ___ Kleid.' }, { word: 'wunderschön', ua: 'прекрасний', hint: 'Ein ___ Tag am See!' }, { word: 'bunt', ua: 'яскравий', hint: 'Ein ___ Blumenstrauß.' }, { word: 'fröhlich', ua: 'радісний', hint: 'Ein ___ Lied.' }] },
       { base: 'schnell', baseUa: 'швидко', items: [{ word: 'flink', ua: 'спритний', hint: 'Ein ___ Eichhörnchen.' }, { word: 'rasch', ua: 'хуткий', hint: 'Komm bitte ___ her!' }, { word: 'sofort', ua: 'негайно', hint: 'Mach das bitte ___ .' }, { word: 'blitzschnell', ua: 'блискавичний', hint: 'Er war ___ weg.' }] },
-      { base: 'machen', baseUa: 'робити', items: [{ word: 'bauen', ua: 'будувати', hint: 'Wir ___ eine Sandburg.' }, { word: 'malen', ua: 'малювати', hint: 'Ich ___ ein Bild.' }, { word: 'basteln', ua: 'майструвати', hint: 'Wir ___ eine Laterne.' }, { word: 'kochen', ua: 'готувати', hint: 'Papa will Suppe ___ .' }] },
+      { base: 'machen', baseUa: 'робити', items: [{ word: 'bauen', ua: 'будувати', hint: 'Wir ___ eine Sandburg.' }, { word: 'malen', ua: 'малювати', hint: 'Ich will ein Bild ___ .' }, { word: 'basteln', ua: 'майструвати', hint: 'Wir ___ eine Laterne.' }, { word: 'kochen', ua: 'готувати', hint: 'Papa will Suppe ___ .' }] },
       { base: 'schlecht', baseUa: 'поганий', items: [{ word: 'blöd', ua: 'дурний / прикрий', hint: 'Das war ein ___ Fehler.' }, { word: 'traurig', ua: 'сумний', hint: 'Ein ___ Ende.' }, { word: 'kaputt', ua: 'зламаний', hint: 'Mein Spielzeug ist ___ .' }, { word: 'nass', ua: 'мокрий', hint: 'Das Wetter ist heute ___ .' }] },
       { base: 'lachen', baseUa: 'сміятися', items: [{ word: 'kichern', ua: 'хихотіти', hint: 'Die Kinder ___ leise.' }, { word: 'grinsen', ua: 'посміхатися широко', hint: 'Er muss frech ___ .' }, { word: 'lächeln', ua: 'усміхатися', hint: 'Sie kann lieb ___ .' }, { word: 'jubeln', ua: 'радісно вигукувати', hint: 'Alle ___ nach dem Tor.' }] },
       { base: 'weinen', baseUa: 'плакати', items: [{ word: 'heulen', ua: 'ридати', hint: 'Der kleine Junge will ___ .' }, { word: 'schluchzen', ua: 'схлипувати', hint: 'Sie hört auf zu ___ .' }, { word: 'jammern', ua: 'скиглити', hint: 'Bitte nicht so ___ !' }, { word: 'klagen', ua: 'скаржитися', hint: 'Er will über Schmerzen ___ .' }] },
-      { base: 'sehen', baseUa: 'бачити', items: [{ word: 'schauen', ua: 'дивитися', hint: 'Wir ___ aus dem Fenster.' }, { word: 'gucken', ua: 'глянути', hint: 'Darf ich mal ___ ?' }, { word: 'entdecken', ua: 'знаходити', hint: 'Ich kann einen Vogel ___ .' }, { word: 'bemerken', ua: 'помічати', hint: 'Hast du den Regen ___ ?' }] },
+      { base: 'sehen', baseUa: 'бачити', items: [{ word: 'schauen', ua: 'дивитися', hint: 'Wir ___ aus dem Fenster.' }, { word: 'gucken', ua: 'глянути', hint: 'Darf ich mal ___ ?' }, { word: 'entdecken', ua: 'знаходити', hint: 'Ich kann einen Vogel ___ .' }, { word: 'bemerken', ua: 'помічати', hint: 'Hast du den Regen können? Nein: Hast du ihn bemerkt? → Wir können den Regen ___ .' }] },
       { base: 'essen', baseUa: 'їсти', items: [{ word: 'naschen', ua: 'ласувати', hint: 'Ich darf ein Bonbon ___ .' }, { word: 'knabbern', ua: 'хрустіти', hint: 'Wir ___ Nüsse.' }, { word: 'schmecken', ua: 'смакувати', hint: 'Die Pizza wird super ___ .' }, { word: 'kosten', ua: 'куштувати', hint: 'Möchtest du mal ___ ?' }] },
-      { base: 'schlafen', baseUa: 'спати', items: [{ word: 'träumen', ua: 'бачити сни', hint: 'Nachts darf ich schön ___ .' }, { word: 'ruhen', ua: 'відпочивати', hint: 'Oma will kurz ___ .' }, { word: 'dösen', ua: 'дрімати', hint: 'Die Katze will in der Sonne ___ .' }, { word: 'nickern', ua: 'подрімати', hint: 'Er macht ein kleines ___ .' }] },
+      { base: 'schlafen', baseUa: 'спати', items: [{ word: 'träumen', ua: 'бачити сни', hint: 'Nachts darf ich schön ___ .' }, { word: 'ruhen', ua: 'відпочивати', hint: 'Oma will kurz ___ .' }, { word: 'dösen', ua: 'дрімати', hint: 'Die Katze will in der Sonne ___ .' }, { word: 'schlummern', ua: 'солодко дрімати', hint: 'Das Baby will ruhig ___ .' }] },
       { base: 'stark', baseUa: 'сильний', items: [{ word: 'kräftig', ua: 'міцний', hint: 'Der Baum ist sehr ___ .' }, { word: 'mutig', ua: 'сміливий', hint: 'Das Mädchen ist sehr ___ .' }, { word: 'laut', ua: 'гучний', hint: 'Ein ___ Donner.' }, { word: 'fest', ua: 'твердий / міцний', hint: 'Halt das Seil ___ !' }] }
     ]);
 
@@ -910,19 +1151,19 @@
     const G6_SYNONYMS = buildSynonymsList('g6_syn', [
       { base: 'sagen', baseUa: 'казати', items: [{ word: 'bemerken', ua: 'зауважувати', hint: 'Er konnte etwas Wichtiges ___ .' }, { word: 'antworten', ua: 'відповідати', hint: 'Sie will schnell ___ .' }, { word: 'erklären', ua: 'пояснювати', hint: 'Die Lehrerin will die Aufgabe ___ .' }, { word: 'fragen', ua: 'питати', hint: 'Darf ich kurz ___ ?' }] },
       { base: 'gehen', baseUa: 'йти', items: [{ word: 'eilen', ua: 'поспішати', hint: 'Wir müssen zum Bus ___ .' }, { word: 'wandern', ua: 'мандрувати', hint: 'Wir ___ im Schwarzwald.' }, { word: 'spazieren', ua: 'прогулюватися', hint: 'Sie ___ am Fluss entlang.' }, { word: 'kommen', ua: 'приходити', hint: 'Wann willst du ___ ?' }] },
-      { base: 'machen', baseUa: 'робити', items: [{ word: 'erledigen', ua: 'виконувати (завдання)', hint: 'Ich muss meine Hausaufgaben ___ .' }, { word: 'bauen', ua: 'будувати', hint: 'Sie ___ ein Modell.' }, { word: 'vorbereiten', ua: 'готувати', hint: 'Wir ___ ein Referat.' }, { word: 'lösen', ua: 'вирішувати', hint: 'Kannst du das Rätsel ___ ?' }] },
+      { base: 'machen', baseUa: 'робити', items: [{ word: 'erledigen', ua: 'виконувати (завдання)', hint: 'Ich muss meine Hausaufgaben ___ .' }, { word: 'bauen', ua: 'будувати', hint: 'Sie ___ ein Modell.' }, { word: 'vorbereiten', ua: 'готувати', hint: 'Wir können ein Referat ___ .' }, { word: 'lösen', ua: 'вирішувати', hint: 'Kannst du das Rätsel ___ ?' }] },
       { base: 'gut', baseUa: 'добрий', items: [{ word: 'ausgezeichnet', ua: 'чудовий', hint: 'Eine ___ Leistung!' }, { word: 'wunderbar', ua: 'прекрасний', hint: 'Das klingt ___ .' }, { word: 'gelungen', ua: 'вдалий', hint: 'Ein sehr ___ Projekt.' }, { word: 'prima', ua: 'відмінний', hint: 'Eine ___ Lösung.' }] },
       { base: 'schlecht', baseUa: 'поганий', items: [{ word: 'schwach', ua: 'слабкий', hint: 'Ein ___ Argument.' }, { word: 'traurig', ua: 'сумний', hint: 'Eine ___ Nachricht.' }, { word: 'langweilig', ua: 'нудний', hint: 'Der Film war ziemlich ___ .' }, { word: 'negativ', ua: 'негативний', hint: 'Eine ___ Folge.' }] },
       { base: 'groß', baseUa: 'великий', items: [{ word: 'riesig', ua: 'величезний', hint: 'Ein ___ Baum.' }, { word: 'gewaltig', ua: 'могутній', hint: 'Eine ___ Kraft.' }, { word: 'enorm', ua: 'величезний', hint: 'Ein ___ Fortschritt.' }, { word: 'hoch', ua: 'високий', hint: 'Ein ___ Gebäude.' }] },
       { base: 'klein', baseUa: 'малий', items: [{ word: 'winzig', ua: 'крихітний', hint: 'Ein ___ Tier.' }, { word: 'gering', ua: 'незначний', hint: 'Ein ___ Fehler.' }, { word: 'kurz', ua: 'короткий', hint: 'Eine ___ Antwort.' }, { word: 'knapp', ua: 'обмежений', hint: 'Die Zeit ist ___ .' }] },
       { base: 'schön', baseUa: 'гарний', items: [{ word: 'herrlich', ua: 'чудовий', hint: 'Heute ist ___ Wetter!' }, { word: 'wunderschön', ua: 'прекрасний', hint: 'Eine ___ Landschaft.' }, { word: 'hübsch', ua: 'симпатичний', hint: 'Ein ___ Bild.' }, { word: 'angenehm', ua: 'приємний', hint: 'Eine ___ Stimmung.' }] },
       { base: 'wichtig', baseUa: 'важливий', items: [{ word: 'bedeutend', ua: 'значущий', hint: 'Ein ___ Schritt.' }, { word: 'nötig', ua: 'потрібний', hint: 'Eine ___ Pause.' }, { word: 'entscheidend', ua: 'вирішальний', hint: 'Die ___ Frage.' }, { word: 'zentral', ua: 'головний', hint: 'Ein ___ Punkt.' }] },
-      { base: 'denken', baseUa: 'думати', items: [{ word: 'überlegen', ua: 'обмірковувати', hint: 'Ich muss kurz ___ .' }, { word: 'vermuten', ua: 'припускати', hint: 'Ich ___ , es regnet.' }, { word: 'glauben', ua: 'вірити / вважати', hint: 'Ich ___ ihm.' }, { word: 'hoffen', ua: 'сподіватися', hint: 'Wir ___ auf gutes Wetter.' }] },
-      { base: 'sehen', baseUa: 'бачити', items: [{ word: 'beobachten', ua: 'спостерігати', hint: 'Wir ___ die Sterne.' }, { word: 'erkennen', ua: 'впізнавати', hint: 'Ich kann das Bild ___ .' }, { word: 'entdecken', ua: 'відкривати', hint: 'Sie ___ ein Geheimnis.' }, { word: 'bemerken', ua: 'помічати', hint: 'Er konnte die Tür ___ .' }] },
+      { base: 'denken', baseUa: 'думати', items: [{ word: 'überlegen', ua: 'обмірковувати', hint: 'Ich muss kurz ___ .' }, { word: 'vermuten', ua: 'припускати', hint: 'Ich kann nur ___ , dass es regnet.' }, { word: 'glauben', ua: 'вірити / вважати', hint: 'Ich will ihm ___ .' }, { word: 'hoffen', ua: 'сподіватися', hint: 'Wir ___ auf gutes Wetter.' }] },
+      { base: 'sehen', baseUa: 'бачити', items: [{ word: 'beobachten', ua: 'спостерігати', hint: 'Wir ___ die Sterne.' }, { word: 'erkennen', ua: 'впізнавати', hint: 'Ich kann das Bild ___ .' }, { word: 'entdecken', ua: 'відкривати', hint: 'Sie können ein Geheimnis ___ .' }, { word: 'bemerken', ua: 'помічати', hint: 'Er konnte die Tür sofort ___ .' }] },
       { base: 'anfangen', baseUa: 'починати', items: [{ word: 'beginnen', ua: 'розпочинати', hint: 'Die Stunde wird ___ .' }, { word: 'starten', ua: 'стартувати', hint: 'Das Spiel wird gleich ___ .' }, { word: 'loslegen', ua: 'почати', hint: 'Wann wollen wir ___ ?' }, { word: 'eröffnen', ua: 'відкривати', hint: 'Der Lehrer wird das Fest ___ .' }] },
       { base: 'aufhören', baseUa: 'переставати', items: [{ word: 'beenden', ua: 'завершувати', hint: 'Ich muss den Text ___ .' }, { word: 'stoppen', ua: 'зупиняти', hint: 'Bitte den Timer ___ .' }, { word: 'schließen', ua: 'закривати', hint: 'Wir ___ das Heft.' }, { word: 'pausieren', ua: 'робити паузу', hint: 'Wir können kurz ___ .' }] },
       { base: 'schnell', baseUa: 'швидко', items: [{ word: 'rasch', ua: 'оперативний', hint: 'Eine ___ Hilfe.' }, { word: 'zügig', ua: 'жвавий', hint: 'Wir arbeiten ___ .' }, { word: 'flink', ua: 'спритний', hint: 'Ein ___ Fuchs.' }, { word: 'sofort', ua: 'негайно', hint: 'Komm ___ !' }] },
-      { base: 'bekommen', baseUa: 'отримувати', items: [{ word: 'erhalten', ua: 'отримувати', hint: 'Sie wird einen Brief ___ .' }, { word: 'gewinnen', ua: 'вигравати', hint: 'Er will den Preis ___ .' }, { word: 'finden', ua: 'знаходити', hint: 'Wir ___ eine Lösung.' }, { word: 'kriegen', ua: 'діставати (розмовн.)', hint: 'Ich ___ ein Geschenk.' }] }
+      { base: 'bekommen', baseUa: 'отримувати', items: [{ word: 'erhalten', ua: 'отримувати', hint: 'Sie wird einen Brief ___ .' }, { word: 'gewinnen', ua: 'вигравати', hint: 'Er will den Preis ___ .' }, { word: 'finden', ua: 'знаходити', hint: 'Wir ___ eine Lösung.' }, { word: 'kriegen', ua: 'діставати (розмовн.)', hint: 'Ich werde ein Geschenk ___ .' }] }
     ]);
 
     const G6_REDEWENDUNGEN = buildIdiomsList('g6_rw', [
@@ -1017,6 +1258,7 @@
     ]);
     const GAP_GETRENNT = G6_GETRENNT.map((it, i) => ({ ...it, id: `g8_gz_${i + 1}` }));
     const GAP_LOW_PRIORITY = G6_LOW_PRIORITY.map((it, i) => ({ ...it, id: `g8_lp_${i + 1}` }));
+    const SYNONYMS = G6_SYNONYMS.map((it, i) => ({ ...it, id: `g8_syn_${i + 1}` }));
 
     const SENTENCE_FIXES = [
       { id: 'g8_sf1', topic: 's-Laute', sentence: 'Er hofft, das er morgen spazierengehen darf.', ua: 'Він сподівається, що завтра зможе піти погуляти.', wrongWord: 'das', options: ['dass', 'daß', 'des'], answer: 'dass', rule: 'Сполучник «що» завжди пишеться з двома s → dass.' },
@@ -1105,111 +1347,6 @@
       return GRADE_DATA[state.grade] || GRADE_DATA[8];
     }
 
-    /*************************************************************************
-     * 2. СТАН ДОДАТКА ТА localStorage (ІЗ ОКРЕМОЮ СТАТИСТИКОЮ ПО КЛАСАХ)
-     *************************************************************************/
-    const STORAGE_KEY = 'wortprofi_bw_state_v2';
-
-    function defaultTopicStats() {
-      return {
-        'Dehnung': { correct: 0, total: 0 },
-        'Schärfung': { correct: 0, total: 0 },
-        's-Laute': { correct: 0, total: 0 },
-        'Fremdwörter': { correct: 0, total: 0 },
-        'Groß- und Kleinschreibung': { correct: 0, total: 0 },
-        'Getrennt- und Zusammenschreibung': { correct: 0, total: 0 },
-        'ä/e, äu/eu, f/v/ph': { correct: 0, total: 0 },
-        'Синоніми': { correct: 0, total: 0 },
-        'Redewendungen': { correct: 0, total: 0 }
-      };
-    }
-
-    function getDefaultState() {
-      return {
-        grade: 8,
-        theme: 'dark',
-        accent: 'indigo',
-        sound: true,
-        streak: 3,
-        freezes: 1,
-        xp: 120,
-        crystals: 85,
-        reminderTime: '17:00',
-        includeLowPriority: false,
-        history: {},
-        leitnerByGrade: { 4: {}, 6: {}, 8: {} },
-        topicStatsByGrade: {
-          4: defaultTopicStats(),
-          6: defaultTopicStats(),
-          8: {
-            ...defaultTopicStats(),
-            'Dehnung': { correct: 4, total: 6 },
-            's-Laute': { correct: 5, total: 6 },
-            'Fremdwörter': { correct: 3, total: 6 },
-            'Groß- und Kleinschreibung': { correct: 4, total: 5 },
-            'Синоніми': { correct: 3, total: 5 },
-            'Redewendungen': { correct: 4, total: 5 }
-          }
-        },
-        customItems: [],
-        rewards: [
-          { id: 'r1', title: 'Вибір фільму на вечір', costXp: 150, streakReq: 7, claimed: false },
-          { id: 'r2', title: 'Смаколик або улюблене кафе', costXp: 300, streakReq: 14, claimed: false },
-          { id: 'r3', title: 'Бажана річ / поїздка на вихідні', costXp: 600, streakReq: 30, claimed: false }
-        ]
-      };
-    }
-
-    let state = loadState();
-    function getGradeLeitner() {
-      if (!state.leitnerByGrade) state.leitnerByGrade = { 4: {}, 6: {}, 8: {} };
-      if (!state.leitnerByGrade[state.grade]) state.leitnerByGrade[state.grade] = {};
-      return state.leitnerByGrade[state.grade];
-    }
-    function getGradeTopicStats() {
-      if (!state.topicStatsByGrade) state.topicStatsByGrade = { 4: defaultTopicStats(), 6: defaultTopicStats(), 8: defaultTopicStats() };
-      if (!state.topicStatsByGrade[state.grade]) state.topicStatsByGrade[state.grade] = defaultTopicStats();
-      return state.topicStatsByGrade[state.grade];
-    }
-
-    function setGrade(g) {
-      state.grade = g;
-      saveState();
-      applyTheme();
-      playSound('click');
-      showToast(`Обрано ${GRADE_META[g].badge}`, 'success');
-      renderCurrentTab();
-    }
-
-    // Pre-fill last 3 days in calendar for visual demo if empty
-    if (Object.keys(state.history).length === 0) {
-      const today = new Date();
-      for (let i = 1; i <= 3; i++) {
-        const d = new Date(today);
-        d.setDate(today.getDate() - i);
-        state.history[formatDateKey(d)] = 'done';
-      }
-      saveState();
-    }
-
-    function loadState() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (!raw) return getDefaultState();
-        return { ...getDefaultState(), ...JSON.parse(raw) };
-      } catch (e) {
-        return getDefaultState();
-      }
-    }
-
-    function saveState() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-      } catch (e) {
-        console.warn('localStorage save failed', e);
-      }
-    }
-
     function formatDateKey(date) {
       const y = date.getFullYear();
       const m = String(date.getMonth() + 1).padStart(2, '0');
@@ -1295,6 +1432,11 @@
       document.getElementById('soundIcon').textContent = state.sound ? '🔊' : '🔇';
       const badgeEl = document.getElementById('headerGradeBadge');
       if (badgeEl) badgeEl.textContent = GRADE_META[state.grade].badge;
+      const profile = getActiveProfile();
+      const avatarEl = document.getElementById('headerProfileAvatar');
+      const nameEl = document.getElementById('headerProfileName');
+      if (avatarEl && profile) avatarEl.textContent = profile.avatar;
+      if (nameEl && profile) nameEl.textContent = profile.name;
       document.body.classList.remove('accent-emerald', 'accent-rose', 'accent-amber');
       if (state.accent && state.accent !== 'indigo') {
         document.body.classList.add(`accent-${state.accent}`);
@@ -1685,6 +1827,16 @@
 
             <div class="flex items-center justify-between gap-3">
               <div>
+                <div class="text-xs font-semibold">Активний профіль</div>
+                <div class="text-[10px] text-slate-500">Прогрес кожного користувача зберігається окремо</div>
+              </div>
+              <button onclick="openProfileModal()" class="px-3 py-1.5 rounded-xl bg-[var(--accent-soft)] text-[var(--accent)] text-xs font-bold active:scale-95 transition">
+                ${getActiveProfile().avatar} ${getActiveProfile().name}
+              </button>
+            </div>
+
+            <div class="flex items-center justify-between gap-3 pt-2 border-t border-slate-200 dark:border-slate-800">
+              <div>
                 <div class="text-xs font-semibold">Активний клас (програма BW)</div>
                 <div class="text-[10px] text-slate-500">Статистика зберігається окремо для кожного класу</div>
               </div>
@@ -1906,24 +2058,31 @@
     function startDailySession() {
       playSound('click');
       const gData = getActiveData();
+      const shuffledQuick = shuffle(gData.quickRules);
+      const shuffledGaps = shuffle(getFilteredGapWords());
+      const shuffledFixes = shuffle(gData.sentenceFixes);
+      const shuffledSyns = shuffle(gData.synonyms);
+      const shuffledIdioms = shuffle(gData.redewendungen);
+      const shuffledDict = shuffle(gData.dictation);
+
       // 1) Розминка (2 хв — 4 завдання)
-      const phase1 = shuffle(gData.quickRules).slice(0, 4).map(data => ({ type: 'quick', stage: '1/4 · Розминка', data }));
+      const phase1 = shuffledQuick.slice(0, 4).map(data => ({ type: 'quick', stage: '1/4 · Розминка', data }));
       // 2) Rechtschreibung (5 хв — 10 завдань)
       const phase2 = [
-        ...shuffle(getFilteredGapWords()).slice(0, 7).map(data => ({ type: 'gap', stage: '2/4 · Rechtschreibung', data })),
-        ...shuffle(gData.sentenceFixes).slice(0, 3).map(data => ({ type: 'fix', stage: '2/4 · Rechtschreibung', data }))
+        ...shuffledGaps.slice(0, 7).map(data => ({ type: 'gap', stage: '2/4 · Rechtschreibung', data })),
+        ...shuffledFixes.slice(0, 3).map(data => ({ type: 'fix', stage: '2/4 · Rechtschreibung', data }))
       ];
       // 3) Синоніми та Redewendungen (6 хв — 10 завдань)
       const phase3 = [
-        ...shuffle(gData.synonyms).slice(0, 4).map(data => ({ type: 'synonym', stage: '3/4 · Синоніми & Стиль', data })),
-        ...shuffle(gData.redewendungen).slice(0, 5).map(data => ({ type: 'redewendung', stage: '3/4 · Redewendungen', data })),
+        ...shuffledSyns.slice(0, 4).map(data => ({ type: 'synonym', stage: '3/4 · Синоніми & Стиль', data })),
+        ...shuffledIdioms.slice(0, 5).map(data => ({ type: 'redewendung', stage: '3/4 · Redewendungen', data })),
         { type: 'match', stage: '3/4 · Збери пару', data: gData.matchPairs }
       ];
-      // 4) Фінальний челендж (2 хв — 4 завдання)
+      // 4) Фінальний челендж (2 хв — 4 унікальні завдання без дублікатів)
       const phase4 = [
-        ...shuffle(gData.dictation).slice(0, 2).map(data => ({ type: 'dictation', stage: '4/4 · Фінальний челендж', data })),
-        ...shuffle(gData.redewendungen).slice(0, 1).map(data => ({ type: 'redewendung', stage: '4/4 · Фінальний челендж', data })),
-        ...shuffle(getFilteredGapWords()).slice(0, 1).map(data => ({ type: 'gap', stage: '4/4 · Фінальний челендж', data }))
+        ...shuffledDict.slice(0, 2).map(data => ({ type: 'dictation', stage: '4/4 · Фінальний челендж', data })),
+        ...shuffledIdioms.slice(5, 6).map(data => ({ type: 'redewendung', stage: '4/4 · Фінальний челендж', data })),
+        ...shuffledGaps.slice(7, 8).map(data => ({ type: 'gap', stage: '4/4 · Фінальний челендж', data }))
       ];
       launchSession([...phase1, ...phase2, ...phase3, ...phase4], 15 * 60);
     }
